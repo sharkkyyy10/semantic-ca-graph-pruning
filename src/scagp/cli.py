@@ -8,8 +8,57 @@ from typing import Annotated
 import typer
 
 from scagp import bench as bench_mod
+from scagp.budget import Cutter, find_entities
+from scagp.graph import KG
+from scagp.hierarchy import Hierarchy, build_hierarchy
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help="Semantic CA Graph Pruning.")
+
+
+@app.command()
+def build(
+    graph: Annotated[Path, typer.Argument(help="Graph JSON (nodes with id/name/type, edges with s/o/rel).")],
+    out: Annotated[Path, typer.Option(help="Where to write the hierarchy (pickle).")],
+    fanout: Annotated[int, typer.Option(help="Most members a super-node takes per level.")] = 8,
+) -> None:
+    """Coarsen a graph into a hierarchy of levels."""
+    kg = KG.load(graph)
+    hier = build_hierarchy(kg, fanout=fanout)
+    hier.save(out)
+    sizes = " -> ".join(str(lv.k) for lv in hier.levels)
+    typer.echo(f"{kg.n} entities, {len(kg.facts)} facts; levels: {sizes}; wrote {out}")
+
+
+@app.command()
+def view(
+    hierarchy: Annotated[Path, typer.Argument(help="Hierarchy written by `scagp build`.")],
+    budget: Annotated[int, typer.Option(help="Token budget.")] = 400,
+    query: Annotated[str, typer.Option(help="Question text; named entities get full detail.")] = "",
+) -> None:
+    """Print the graph as YAML at a token budget (a mixed cut when a query names entities)."""
+    hier = Hierarchy.load(hierarchy)
+    cutter = Cutter(hier)
+    entities = find_entities(hier, query) if query else []
+    if query and not entities:
+        typer.echo("# no entity of the graph is named in the query; showing the uniform view", err=True)
+    ctx = cutter.mixed(entities, [budget])[budget] if entities else cutter.uniform(budget)
+    typer.echo(ctx.text, nl=False)
+    typer.echo(f"# {ctx.tokens} / {budget} tokens, {len(ctx.shown)} lines", err=True)
+
+
+@app.command()
+def world(
+    out: Annotated[Path, typer.Option(help="Folder for graph.json and questions.json.")],
+    entities: Annotated[int, typer.Option(help="Number of entities.")] = 600,
+    questions: Annotated[int, typer.Option(help="Number of questions.")] = 200,
+    seed: Annotated[int, typer.Option(help="Seed.")] = 7,
+) -> None:
+    """Write a seeded synthetic knowledge world."""
+    from scagp.datasets import make_world, world_summary
+
+    w = make_world(entities, questions, seed)
+    w.save(out)
+    typer.echo(f"{world_summary(w)} -> {out}")
 
 
 @app.command()
