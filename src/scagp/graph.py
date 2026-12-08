@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -34,7 +35,7 @@ class KG:
     types: tuple[str, ...]
     facts: tuple[Fact, ...]
     directed: bool = True
-    _index: dict[str, int] = field(default_factory=dict, compare=False, repr=False)
+    _index: Mapping[str, int] = field(init=False, compare=False, repr=False)
 
     def __post_init__(self) -> None:
         if not (len(self.ids) == len(self.names) == len(self.types)):
@@ -42,10 +43,17 @@ class KG:
         if len(set(self.ids)) != len(self.ids):
             raise ValueError("entity ids must be unique")
         n = len(self.ids)
+        prev: tuple[int, int, str] | None = None
         for f in self.facts:
             if not (0 <= f.s < n and 0 <= f.o < n) or f.s == f.o:
                 raise ValueError(f"bad fact {f}")
-        self._index.update({e: i for i, e in enumerate(self.ids)})
+            if not self.directed and f.s > f.o:
+                raise ValueError(f"undirected fact {f} must have s < o")
+            key = (f.s, f.o, f.rel)
+            if prev is not None and key <= prev:
+                raise ValueError("facts must be sorted and free of duplicates (use KG.build)")
+            prev = key
+        object.__setattr__(self, "_index", {e: i for i, e in enumerate(self.ids)})
 
     @staticmethod
     def build(

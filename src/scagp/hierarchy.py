@@ -61,6 +61,8 @@ class Hierarchy:
 
     def members(self, level: int, node: int) -> list[int]:
         """Leaf indices inside super-node ``node`` of ``level`` (sorted)."""
+        if not 0 <= level < len(self.levels):
+            raise IndexError(f"level {level} out of range")
         key = (level, node)
         if key not in self._members:
             if not self._members:
@@ -75,6 +77,8 @@ class Hierarchy:
 
     def parent(self, level: int, node: int) -> int:
         """The super-node at ``level + 1`` that contains ``node`` of ``level``."""
+        if not 0 <= level < len(self.levels) - 1:
+            raise IndexError(f"level {level} has no parent level")
         leaf = int(self.levels[level].cluster_ids[node])
         return int(self.levels[level + 1].assign[leaf])
 

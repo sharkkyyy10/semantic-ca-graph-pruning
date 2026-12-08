@@ -49,6 +49,8 @@ def wl_colours(kg: KG, h: int = DEFAULT_H) -> list[list[int]]:
 
 def distance_shells(kg: KG, h: int) -> list[sp.csr_matrix]:
     """Binary ``D_0..D_h``: ``D_d[v, u] = 1`` iff the undirected distance from v to u is exactly d."""
+    if h < 0:
+        raise ValueError("h must be >= 0")
     n = kg.n
     eye = sp.identity(n, format="csr", dtype=np.float64)
     shells = [eye]

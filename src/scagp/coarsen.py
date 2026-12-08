@@ -37,8 +37,12 @@ class Neighbourhood:
 
 def ball_pairs(adj: sp.csr_matrix, radius: int) -> tuple[np.ndarray, np.ndarray]:
     """All ordered pairs ``(v, u)``, ``v != u``, within ``radius`` undirected hops."""
+    if radius < 0:
+        raise ValueError("radius must be >= 0")
     n = adj.shape[0]
     a = sp.csr_matrix(adj, dtype=np.float64)
+    a = sp.csr_matrix(a + a.T)
+    a.eliminate_zeros()
     a.data[:] = 1.0
     reach = sp.identity(n, format="csr", dtype=np.float64)
     ball = reach.copy()
@@ -55,7 +59,11 @@ def ball_pairs(adj: sp.csr_matrix, radius: int) -> tuple[np.ndarray, np.ndarray]
 
 
 def similar_neighbours(adj: sp.csr_matrix, sig: np.ndarray, sigma: float, radius: int = 2) -> Neighbourhood:
-    """Pairs within ``radius`` hops whose cosine similarity is at least ``sigma``."""
+    """Pairs within ``radius`` hops whose cosine similarity is at least ``sigma``.
+
+    ``sig`` rows must be unit length. Similarities are rounded to 9 decimals before the comparison, so a pair
+    within 5e-10 below ``sigma`` counts as similar; the rounding makes the result platform independent.
+    """
     v, u = ball_pairs(adj, radius)
     w = np.empty(v.size, dtype=np.float64)
     for start in range(0, v.size, PAIR_CHUNK):
@@ -70,6 +78,8 @@ def similar_neighbours(adj: sp.csr_matrix, sig: np.ndarray, sigma: float, radius
 def sweep(labels: np.ndarray, nb: Neighbourhood, fanout: int = 0) -> np.ndarray:
     """One synchronous update of every node's label (see the module docstring). ``fanout=0``: no cap."""
     n = labels.size
+    if n and (int(labels.min()) < 0 or int(labels.max()) >= n):
+        raise ValueError("labels must lie in 0..n-1")
     new = labels.copy()
     if nb.v.size == 0:
         return new
