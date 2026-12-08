@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-motion="on">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'"
+    />
+    <title>Semantic CA Graph Pruning: one graph, every level of detail</title>
+    <meta
+      name="description"
+      content="A knowledge graph with a zoom slider, coarsened by neighbourhood similarity to fit any token budget."
+    />
+    <meta name="theme-color" content="#1F6FB2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Semantic CA Graph Pruning" />
+    <meta
+      property="og:description"
+      content="A knowledge graph with a zoom slider, coarsened by neighbourhood similarity to fit any token budget."
+    />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main id="app">
+      <header class="hero">
+        <p class="kicker">Meaning Budget Lab · Semantic CA Graph Pruning</p>
+        <h1>One graph, every level of detail.</h1>
+        <p class="claim">
+          Nodes whose neighbourhoods look alike collapse into super-nodes, level after level, so a retrieval
+          system can ask for the graph at any token budget and zoom in where the question is.
+        </p>
+      </header>
+      <section class="figure" aria-label="Interactive figure">
+        <div class="controls">
+          <label for="budget">Token budget <output id="budget-out" data-testid="budget-out">512</output></label>
+          <input id="budget" data-testid="budget" type="range" min="0" max="5" step="1" value="3" />
+        </div>
+        <canvas id="graph" data-testid="graph" width="960" height="540" role="img" aria-label="Graph view"></canvas>
+        <p class="status" data-testid="figure-status" aria-live="polite">loading</p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

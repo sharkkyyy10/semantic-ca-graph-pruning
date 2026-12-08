@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Semantic CA Graph Pruning, please cite it as below."
+title: "Semantic CA Graph Pruning: one graph, every level of detail"
+abstract: "Coarsens a knowledge graph with a cellular-automaton update over Weisfeiler-Lehman neighbourhood signatures into a hierarchy of super-nodes, then serves the best mixed-resolution cut for any token budget."
+authors:
+  - alias: sharkkyyy10
+version: 0.1.0
+date-released: 2026-12-08
+license: MIT
+repository-code: "https://github.com/sharkkyyy10/semantic-ca-graph-pruning"
+url: "https://github.com/sharkkyyy10/semantic-ca-graph-pruning"
+keywords:
+  - knowledge graphs
+  - graph coarsening
+  - Weisfeiler-Lehman
+  - retrieval
+  - meaning budget

@@ -1,0 +1,110 @@
+{
+  "mbb_version": 1,
+  "protocol": "semantic-ca-graph-pruning",
+  "protocol_version": "0.1.0",
+  "task": "karate_node_coverage",
+  "quality_metric": "node_coverage",
+  "budget_unit": "tokens",
+  "runs": [
+    {
+      "method": "baseline:degree_order",
+      "points": [
+        {
+          "budget": 64,
+          "quality": 0.1176,
+          "ci_low": 0.1176,
+          "ci_high": 0.1176,
+          "n": 1
+        },
+        {
+          "budget": 128,
+          "quality": 0.4118,
+          "ci_low": 0.4118,
+          "ci_high": 0.4118,
+          "n": 1
+        },
+        {
+          "budget": 256,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        {
+          "budget": 512,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        {
+          "budget": 1024,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        {
+          "budget": 2048,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        }
+      ]
+    },
+    {
+      "method": "baseline:random_order",
+      "points": [
+        {
+          "budget": 64,
+          "quality": 0.2647,
+          "ci_low": 0.2647,
+          "ci_high": 0.2647,
+          "n": 1
+        },
+        {
+          "budget": 128,
+          "quality": 0.5588,
+          "ci_low": 0.5588,
+          "ci_high": 0.5588,
+          "n": 1
+        },
+        {
+          "budget": 256,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        {
+          "budget": 512,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        {
+          "budget": 1024,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        {
+          "budget": 2048,
+          "quality": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.14.8",
+    "platform": "linux-x86_64",
+    "seed": 1234
+  },
+  "generated_by": "scagp bench --quick --out results/mbb.json"
+}
