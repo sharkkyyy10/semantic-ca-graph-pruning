@@ -10,6 +10,11 @@ colours dominate and a large hub in the second shell cannot drown out the first.
 so similarity is a dot product (cosine).
 
 Hashing uses BLAKE2b, never Python's per-process ``hash``, so colours are identical across runs and machines.
+
+``identity_weight`` (default 0, the pure WL signature) blends in a second histogram over the *identities*
+of the entities in the first and second shells. WL colours are structural, so two people anywhere in the
+graph look alike; the identity part makes nodes that share actual neighbours look alike instead. The
+benchmark reports both (``ours:mixed`` and ``ours:mixed_identity``).
 """
 
 from __future__ import annotations
@@ -71,8 +76,12 @@ def distance_shells(kg: KG, h: int) -> list[sp.csr_matrix]:
     return shells
 
 
-def signatures(kg: KG, h: int = DEFAULT_H, dim: int = DEFAULT_DIM) -> np.ndarray:
+def signatures(
+    kg: KG, h: int = DEFAULT_H, dim: int = DEFAULT_DIM, identity_weight: float = 0.0
+) -> np.ndarray:
     """``(n, dim)`` float64 matrix of L2-normalised signatures (see the module docstring)."""
+    if not 0.0 <= identity_weight <= 1.0:
+        raise ValueError("identity_weight must lie in [0, 1]")
     n = kg.n
     colours = wl_colours(kg, h)
     rows = np.repeat(np.arange(n), h + 1)
@@ -88,7 +97,31 @@ def signatures(kg: KG, h: int = DEFAULT_H, dim: int = DEFAULT_DIM) -> np.ndarray
         sig += (0.5**d) * hist
     norm = np.linalg.norm(sig, axis=1, keepdims=True)
     np.divide(sig, norm, out=sig, where=norm > 0)
-    return sig
+    if identity_weight == 0.0:
+        return sig
+    ident = _identity_part(kg, h, dim)
+    out: np.ndarray = np.sqrt(1.0 - identity_weight) * sig + np.sqrt(identity_weight) * ident
+    norm = np.linalg.norm(out, axis=1, keepdims=True)
+    np.divide(out, norm, out=out, where=norm > 0)
+    return out
+
+
+def _identity_part(kg: KG, h: int, dim: int) -> np.ndarray:
+    """Shell-normalised hashed histogram of the entity ids at distances 1..h (the node itself excluded)."""
+    n = kg.n
+    cols = np.array([stable_hash("id", e) % dim for e in kg.ids], dtype=np.int64)
+    onehot: sp.csr_matrix = sp.csr_matrix((np.ones(n), (np.arange(n), cols)), shape=(n, dim))
+    part = np.zeros((n, dim), dtype=np.float64)
+    for d, shell in enumerate(distance_shells(kg, h)):
+        if d == 0:
+            continue
+        hist = (shell @ onehot).toarray()
+        mass = hist.sum(axis=1, keepdims=True)
+        np.divide(hist, mass, out=hist, where=mass > 0)
+        part += (0.5**d) * hist
+    norm = np.linalg.norm(part, axis=1, keepdims=True)
+    np.divide(part, norm, out=part, where=norm > 0)
+    return part
 
 
 def cosine(sig: np.ndarray, u: int, v: int) -> float:

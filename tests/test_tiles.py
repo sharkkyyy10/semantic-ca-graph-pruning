@@ -21,8 +21,9 @@ from scagp.archive import (
 from scagp.budget import Cutter, _State
 from scagp.datasets import make_world
 from scagp.demo import export, pack_circles
+from scagp.eval import byte_model
 from scagp.hierarchy import build_hierarchy
-from scagp.tiles import ancestor_chain, build_records, family, key_of
+from scagp.tiles import ancestor_chain, build_records, canonical_elements, family, key_of
 
 
 @lru_cache(maxsize=1)
@@ -146,6 +147,20 @@ def test_partial_chains_are_shorter_than_full_chains() -> None:
     full = sum(len(ancestor_chain(cutter().hier, 0, 0)) for _ in range(1))
     lengths = [len(chain) for r in records.values() for _, _, chain in r["e"]]
     assert lengths and np.mean(lengths) < full
+
+
+def test_byte_model_counts_meta_bundles_and_pages(tmp_path: Path) -> None:
+    cut = cutter()
+    model = byte_model(cut)
+    plain = tmp_path / "plain.kgt"
+    write_archive(plain, cut)
+    assert model.total == plain.stat().st_size
+    ctx = cut.mixed([7], [256])[256]
+    cost = model.cost(cut, ctx.expanded, [7])
+    keys = {key_of(cut.hier, e) for e in ctx.expanded}
+    assert cost == model.base + sum(model.bundles[k] for k in keys) + model.pages[0]
+    assert model.cost(cut, [], []) == model.base
+    assert len(canonical_elements(cut)) >= cut.hier.kg.n
 
 
 def test_export_demo_writes_levels_archive_and_golden(tmp_path: Path) -> None:

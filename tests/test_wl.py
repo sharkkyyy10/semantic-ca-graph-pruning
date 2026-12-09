@@ -2,6 +2,7 @@ from collections import Counter
 
 import networkx as nx
 import numpy as np
+import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
@@ -124,3 +125,16 @@ def test_signatures_are_unit_rows_and_similar_roles_are_close() -> None:
     s = signatures(star)
     assert s[1] @ s[2] > 0.999
     assert s[1] @ s[0] < s[1] @ s[2]
+
+
+def test_identity_weight_blends_in_shared_neighbours() -> None:
+    # two leaves of one hub and one leaf of another hub: structurally all three are alike
+    g = kg_from_edges(6, [(0, 1), (0, 2), (3, 4), (3, 5)])
+    pure = signatures(g, dim=64)
+    assert np.allclose(pure, signatures(g, dim=64, identity_weight=0.0))
+    assert pure[1] @ pure[2] == pytest.approx(pure[1] @ pure[4])
+    mixed = signatures(g, dim=64, identity_weight=0.8)
+    assert np.allclose(np.linalg.norm(mixed, axis=1), 1.0)
+    assert mixed[1] @ mixed[2] > mixed[1] @ mixed[4] + 0.1
+    with pytest.raises(ValueError):
+        signatures(g, identity_weight=1.5)

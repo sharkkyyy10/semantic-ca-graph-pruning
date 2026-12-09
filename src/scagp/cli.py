@@ -72,6 +72,18 @@ def bench(
     typer.echo(f"wrote {out}")
 
 
+@app.command()
+def scale(
+    out: Annotated[Path, typer.Option(help="Where to write the scaling result.")],
+) -> None:
+    """Measure bytes downloaded by a tile client against the whole graph, for growing worlds."""
+    doc = bench_mod.scaling(out, command=f"scagp scale --out {out.as_posix()}")
+    for row in doc["rows"]:
+        typer.echo(
+            f"{row['entities']:>6} entities: graph {row['graph_json_gzip']:,} B, tiles {row['mean_bytes']}"
+        )
+
+
 @app.command("export-demo")
 def export_demo(
     out: Annotated[Path, typer.Option(help="Where to write hierarchy.json for the site.")],

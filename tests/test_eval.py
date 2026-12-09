@@ -96,3 +96,12 @@ def test_large_worlds_get_unique_names_without_stalling() -> None:
     kg = make_world(4000, 1, seed=7).kg
     assert time.perf_counter() - t < 30
     assert len(set(kg.names)) == kg.n
+
+
+def test_scaling_reports_bytes_against_the_whole_graph(tmp_path: Path) -> None:
+    doc = bench.scaling(tmp_path / "s.json", command="test", sizes=(300,))
+    row = doc["rows"][0]
+    assert row["entities"] == 300
+    assert set(row["mean_bytes"]) == {"64", "256", "1024"}
+    assert row["mean_bytes"]["64"] <= row["mean_bytes"]["256"] <= row["mean_bytes"]["1024"] <= row["archive"]
+    assert json.loads((tmp_path / "s.json").read_text())["generated_by"] == "test"

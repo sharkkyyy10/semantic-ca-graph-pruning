@@ -192,6 +192,7 @@ def build_hierarchy(
     min_reduction: float = DEFAULT_MIN_REDUCTION,
     leaf_signatures: np.ndarray | None = None,
     pair_similarity: PairSimilarity | None = None,
+    identity_weight: float = 0.0,
 ) -> Hierarchy:
     """Build L0..Lk. A level is added only when the automaton strictly reduces the node count.
 
@@ -203,7 +204,7 @@ def build_hierarchy(
 
     ``pair_similarity(v, u, level)`` replaces the signature cosine (used by the random-similarity ablation).
     """
-    sig0 = signatures(kg, h, dim) if leaf_signatures is None else leaf_signatures
+    sig0 = signatures(kg, h, dim, identity_weight) if leaf_signatures is None else leaf_signatures
     levels = [leaf_level(kg)]
     cur_sig = sig0
     adj = kg.adjacency()
