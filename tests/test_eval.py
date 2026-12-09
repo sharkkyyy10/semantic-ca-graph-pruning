@@ -89,3 +89,10 @@ def test_quick_bench_is_fast_and_well_formed(tmp_path: Path) -> None:
         assert budgets == sorted(budgets) == list(bench.BUDGETS)
         for p in run["points"]:
             assert p["ci_low"] <= p["quality"] <= p["ci_high"]
+
+
+def test_large_worlds_get_unique_names_without_stalling() -> None:
+    t = time.perf_counter()
+    kg = make_world(4000, 1, seed=7).kg
+    assert time.perf_counter() - t < 30
+    assert len(set(kg.names)) == kg.n

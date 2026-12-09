@@ -45,6 +45,7 @@ _ONSETS = [
     "h",
 ]
 _VOWELS = ["a", "e", "i", "o", "u", "ai", "ea", "io", "ou"]
+MAX_NAME_FAILURES = 10_000
 _CODAS = ["", "n", "r", "s", "l", "m", "x", "nd", "rt", "th"]
 
 
@@ -101,17 +102,29 @@ class _Names:
     def __init__(self, gen: np.random.Generator) -> None:
         self.gen = gen
         self.used: set[str] = set()
+        self.extra: dict[int, int] = {}
 
     def word(self, syllables: int) -> str:
+        """A new unique word. When the space of ``syllables``-syllable words is nearly used up (large worlds),
+        it moves to longer words instead of drawing forever; small worlds never reach that point, so their
+        names, and every draw after them, are unchanged."""
+        asked = syllables
+        syllables += self.extra.get(asked, 0)
+        failures = 0
         while True:
+            if failures >= MAX_NAME_FAILURES:
+                syllables += 1
+                self.extra[asked] = syllables - asked
+                failures = 0
             parts = [
                 str(self.gen.choice(_ONSETS)) + str(self.gen.choice(_VOWELS)) + str(self.gen.choice(_CODAS))
                 for _ in range(syllables)
             ]
             w = "".join(parts).capitalize()
-            if w not in self.used and 3 <= len(w) <= 12:
+            if w not in self.used and 3 <= len(w) <= 12 + 4 * max(0, syllables - 2):
                 self.used.add(w)
                 return w
+            failures += 1
 
 
 _COMPANY_SUFFIX = [
