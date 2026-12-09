@@ -72,6 +72,21 @@ def bench(
     typer.echo(f"wrote {out}")
 
 
+@app.command("export-demo")
+def export_demo(
+    out: Annotated[Path, typer.Option(help="Where to write hierarchy.json for the site.")],
+    golden: Annotated[
+        Path | None, typer.Option(help="Also write reference cuts for the site's unit tests here.")
+    ] = None,
+) -> None:
+    """Export the 600-entity demo graph: all levels with a layout each, plus its tile archive."""
+    from scagp.demo import export
+
+    doc = export(out, golden_out=golden)
+    sizes = " -> ".join(str(lv["k"]) for lv in doc["levels"])
+    typer.echo(f"levels {sizes}; wrote {out} and {out.with_name(doc['archive'])}")
+
+
 @app.command()
 def version() -> None:
     """Print the package version."""

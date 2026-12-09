@@ -51,6 +51,7 @@ class Context:
     leaves: frozenset[int]
     fetched: tuple[Element, ...] = ()
     frontier_size: int = 0
+    expanded: tuple[Element, ...] = ()
 
     def supports(self, subject_leaf: int) -> bool:
         """A fact is supported when its subject's entity line (which lists all its facts) is shown."""
@@ -62,6 +63,7 @@ class _State:
     frontier: list[Element]
     owner: np.ndarray
     fetched: list[Element] = field(default_factory=list)
+    expanded: list[Element] = field(default_factory=list)
 
 
 class Cutter:
@@ -115,13 +117,25 @@ class Cutter:
         for level in range(self.hier.depth):
             elems = [(level, i) for i in range(self.hier.levels[level].k)]
             if sum(self.chars(e) for e in elems) <= limit:
-                return self._render(elems, budget, fetched=elems, frontier_size=len(elems))
+                return self._render(
+                    elems, budget, fetched=elems, frontier_size=len(elems), expanded=self._above(level)
+                )
         level = self.top
         elems = sorted(
             ((level, i) for i in range(self.hier.levels[level].k)),
             key=lambda e: (-int(self.hier.levels[level].size[e[1]]), e[1]),
         )
-        return self._pack(elems, budget, fetched=elems, frontier_size=len(elems))
+        return self._pack(elems, budget, fetched=elems, frontier_size=len(elems), expanded=())
+
+    def _above(self, level: int) -> list[Element]:
+        """Canonical super-nodes strictly above ``level``: what a client opens to list every node of it."""
+        out: set[Element] = set()
+        for lv in range(level + 1, self.hier.depth):
+            for node in range(self.hier.levels[lv].k):
+                e = self.canonical(lv, node)
+                if e[0] > level:
+                    out.add(e)
+        return sorted(out)
 
     # -------------------------------------------------------------------------------- mixed
 
@@ -134,6 +148,7 @@ class Cutter:
 
     def _expand(self, st: _State, idx: int) -> None:
         e = st.frontier[idx]
+        st.expanded.append(e)
         kids = self.children(e)
         st.frontier[idx] = kids[0]
         st.owner[self.members(kids[0])] = idx
@@ -234,12 +249,23 @@ class Cutter:
         )
         firsts = list(dict.fromkeys(first))
         rest = [st.frontier[i] for i in order if st.frontier[i] not in set(firsts)]
-        return self._pack(firsts + rest, budget, fetched=list(st.fetched), frontier_size=len(st.frontier))
+        return self._pack(
+            firsts + rest,
+            budget,
+            fetched=list(st.fetched),
+            frontier_size=len(st.frontier),
+            expanded=list(st.expanded),
+        )
 
     # -------------------------------------------------------------------------------- render
 
     def _pack(
-        self, ordered: Sequence[Element], budget: int, fetched: Sequence[Element], frontier_size: int
+        self,
+        ordered: Sequence[Element],
+        budget: int,
+        fetched: Sequence[Element],
+        frontier_size: int,
+        expanded: Sequence[Element] = (),
     ) -> Context:
         """Greedy packing in priority order: take every line that still fits."""
         limit = 4 * budget
@@ -250,10 +276,15 @@ class Cutter:
             if used + c <= limit:
                 chosen.append(e)
                 used += c
-        return self._render(chosen, budget, fetched, frontier_size)
+        return self._render(chosen, budget, fetched, frontier_size, expanded)
 
     def _render(
-        self, elems: Sequence[Element], budget: int, fetched: Sequence[Element], frontier_size: int
+        self,
+        elems: Sequence[Element],
+        budget: int,
+        fetched: Sequence[Element],
+        frontier_size: int,
+        expanded: Sequence[Element] = (),
     ) -> Context:
         text = "".join(self.line(e) + "\n" for e in elems)
         leaves = frozenset(int(self.hier.levels[0].cluster_ids[e[1]]) for e in elems if self.is_leaf(e))
@@ -274,6 +305,7 @@ class Cutter:
             leaves=frozenset(leaves | extra),
             fetched=tuple(fetched),
             frontier_size=frontier_size,
+            expanded=tuple(expanded),
         )
 
 

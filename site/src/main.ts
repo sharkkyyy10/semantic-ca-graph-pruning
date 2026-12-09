@@ -3,38 +3,102 @@ import "@fontsource/newsreader/600.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "./style.css";
+import { bytesChart, LABELS, recallChart, recallTable, SERIES } from "./chart";
+import type { TileSource } from "./cut";
+import { type Demo, loadJson, type Mbb } from "./data";
+import { Figure } from "./figure";
+import { KgtArchive, type KgtView } from "./kgt/reader";
 
-const BUDGETS = [64, 128, 256, 512, 1024, 2048];
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.dataset.motion = reduced ? "off" : "on";
 
-const slider = document.querySelector<HTMLInputElement>("#budget");
-const out = document.querySelector<HTMLOutputElement>("#budget-out");
-const status = document.querySelector<HTMLParagraphElement>("[data-testid=figure-status]");
-const canvas = document.querySelector<HTMLCanvasElement>("#graph");
+function $<T extends HTMLElement>(sel: string): T {
+  const node = document.querySelector<T>(sel);
+  if (!node) throw new Error(`missing ${sel}`);
+  return node;
+}
 
-function draw(budget: number): void {
-  if (!canvas || !status) return;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  const nodes = Math.max(1, Math.round(budget / 16));
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  for (let i = 0; i < nodes; i++) {
-    const a = (i / nodes) * Math.PI * 2;
-    ctx.beginPath();
-    ctx.arc(480 + Math.cos(a) * 200, 270 + Math.sin(a) * 200, 6, 0, Math.PI * 2);
-    ctx.fillStyle = "#1F6FB2";
-    ctx.fill();
+/** Tiles come from the static archive by range request; one archive (and tile cache) for the page. */
+async function makeSource(demo: Demo): Promise<() => TileSource> {
+  const archive = new KgtArchive(`/data/${demo.archive}`);
+  const view: KgtView = await archive.view();
+  return () => view;
+}
+
+async function initFigure(): Promise<void> {
+  const status = $<HTMLParagraphElement>("[data-testid=figure-status]");
+  try {
+    const demo = await loadJson<Demo>("/data/hierarchy.json");
+    const source = await makeSource(demo);
+    const fig = new Figure({
+      demo,
+      source,
+      canvas: $<HTMLCanvasElement>("#graph"),
+      slider: $<HTMLInputElement>("#budget"),
+      budgetOut: $<HTMLOutputElement>("#budget-out"),
+      status,
+      yaml: $<HTMLTextAreaElement>("[data-testid=yaml]"),
+      query: $<HTMLInputElement>("#query"),
+      reset: $<HTMLButtonElement>("#reset"),
+      motion: !reduced,
+    });
+    const names = $<HTMLDataListElement>("#entity-names");
+    for (const n of demo.names) {
+      const opt = document.createElement("option");
+      opt.value = n;
+      names.append(opt);
+    }
+    const examples = $<HTMLSelectElement>("#examples");
+    demo.questions.forEach((q, i) => {
+      const opt = document.createElement("option");
+      opt.value = String(i);
+      opt.textContent = q.text;
+      examples.append(opt);
+    });
+    examples.addEventListener("change", () => {
+      const q = demo.questions[Number(examples.value)];
+      if (!q) return;
+      $<HTMLInputElement>("#query").value = q.text;
+      void fig.runQuery();
+    });
+    const legend = $<HTMLUListElement>("#type-legend");
+    demo.types.forEach((t, i) => {
+      const li = document.createElement("li");
+      const sw = document.createElement("span");
+      sw.className = "swatch";
+      sw.style.background = SERIES[i % SERIES.length] ?? "#1F6FB2";
+      li.append(sw, t);
+      legend.append(li);
+    });
+    fig.setBudget(400);
+    fig.showLevel();
+  } catch (e) {
+    status.textContent = `could not load the demo graph (${(e as Error).message})`;
   }
-  status.dataset.nodes = String(nodes);
-  status.textContent = `${nodes} nodes at ${budget} tokens`;
 }
 
-function update(): void {
-  const budget = BUDGETS[Number(slider?.value ?? 3)] ?? 512;
-  if (out) out.textContent = String(budget);
-  draw(budget);
+async function initResults(): Promise<void> {
+  const summary = $<HTMLParagraphElement>("#results-summary");
+  try {
+    const mbb = await loadJson<Mbb>("/data/mbb.json");
+    recallChart($<HTMLDivElement>("#recall-chart"), mbb);
+    recallTable($<HTMLDivElement>("#recall-table"), mbb);
+    bytesChart($<HTMLDivElement>("#bytes-host"), mbb);
+    const at = (method: string, budget: number) =>
+      mbb.runs.find((r) => r.method === method)?.points.find((p) => p.budget === budget)?.quality;
+    const fmt = (v: number | undefined) => (v === undefined ? "n/a" : v.toFixed(3));
+    const n = mbb.runs[0]?.points[0]?.n ?? 0;
+    const w = mbb.world;
+    summary.textContent =
+      `${n} multi-hop questions on a seeded world of ${w?.entities ?? "?"} entities and ${w?.facts ?? "?"} facts. ` +
+      `${LABELS["ours:mixed"]}: ${fmt(at("ours:mixed", 64))} support recall at 64 tokens and ` +
+      `${fmt(at("ours:mixed", 256))} at 256; ${LABELS["baseline:flat_ppr"]}: ${fmt(at("baseline:flat_ppr", 64))} ` +
+      `and ${fmt(at("baseline:flat_ppr", 256))}; ${LABELS["baseline:leiden_summaries"]}: ` +
+      `${fmt(at("baseline:leiden_summaries", 64))} and ${fmt(at("baseline:leiden_summaries", 256))}.`;
+  } catch (e) {
+    summary.textContent = `could not load the results (${(e as Error).message})`;
+  }
 }
 
-slider?.addEventListener("input", update);
-update();
+void initFigure();
+void initResults();

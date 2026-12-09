@@ -52,12 +52,6 @@ h1 {
   font-size: var(--t1);
   max-width: 72ch;
 }
-.figure canvas {
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--grid);
-  background: #fff;
-}
 .controls {
   display: flex;
   gap: var(--s2);
@@ -78,4 +72,221 @@ input[type="range"] {
 .status {
   font: var(--t-1) / 1.4 var(--mono);
   color: var(--muted);
+}
+h2 {
+  font-size: var(--t3);
+  line-height: 1.2;
+  margin: var(--s8) 0 var(--s2);
+}
+section p,
+section li {
+  max-width: 72ch;
+}
+a {
+  color: var(--accent);
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: var(--s2);
+  top: var(--s2);
+  background: var(--paper);
+  padding: var(--s1);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--s2);
+}
+.stage canvas {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--grid);
+  background: #fff;
+  cursor: pointer;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.yaml {
+  flex: 1;
+  min-height: 320px;
+  resize: vertical;
+  color: var(--graphite);
+  background: #fff;
+  border: 1px solid var(--grid);
+  margin: 0;
+  padding: var(--s2);
+  font: var(--t-1) / 1.5 var(--mono);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+input[type="search"] {
+  flex: 1;
+  min-width: 200px;
+  font: var(--t0) var(--serif);
+  padding: var(--s1);
+  border: 1px solid #8a8f96;
+  background: #fff;
+}
+#examples {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+select,
+button {
+  font: var(--t-1) var(--mono);
+  padding: var(--s1);
+  border: 1px solid #8a8f96;
+  background: #fff;
+  color: var(--graphite);
+  max-width: 100%;
+}
+button {
+  cursor: pointer;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  list-style: none;
+  padding: 0;
+  margin: var(--s2) 0;
+  font: var(--t-1) var(--mono);
+}
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: var(--s1);
+  vertical-align: -1px;
+}
+.note {
+  font: var(--t-1) / 1.5 var(--mono);
+  color: var(--muted);
+}
+.chart-wrap {
+  position: relative;
+}
+.chart {
+  width: 100%;
+  height: auto;
+  font-family: var(--mono);
+}
+.chart .grid {
+  stroke: var(--grid);
+}
+.chart .tick {
+  font-size: 11px;
+  fill: var(--muted);
+}
+.chart .axis {
+  font-size: 12px;
+  fill: var(--graphite);
+}
+.chart .cross {
+  stroke: var(--muted);
+  stroke-dasharray: 3 3;
+}
+.tooltip {
+  position: absolute;
+  top: var(--s2);
+  background: #fff;
+  border: 1px solid var(--grid);
+  padding: var(--s1) var(--s2);
+  font: var(--t-1) / 1.5 var(--mono);
+  pointer-events: none;
+}
+table {
+  border-collapse: collapse;
+  font: var(--t-1) / 1.5 var(--mono);
+  margin: var(--s3) 0;
+  width: 100%;
+}
+caption {
+  text-align: left;
+  font-family: var(--serif);
+  font-size: var(--t0);
+  margin-bottom: var(--s1);
+}
+th,
+td {
+  border-bottom: 1px solid var(--grid);
+  padding: 4px var(--s1);
+  text-align: right;
+}
+th[scope="row"],
+thead th:first-child {
+  text-align: left;
+}
+.table-host {
+  overflow-x: auto;
+}
+pre code {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--grid);
+  padding: var(--s2);
+  font: var(--t-1) / 1.6 var(--mono);
+  overflow-x: auto;
+}
+.diagram svg {
+  width: 100%;
+  height: auto;
+  font-family: var(--mono);
+}
+.d-box rect {
+  fill: #fff;
+  stroke: var(--graphite);
+}
+.d-box.accent rect {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.d-box text {
+  text-anchor: middle;
+  font-size: 14px;
+  fill: var(--graphite);
+}
+.d-box .d-small {
+  font-size: 11px;
+  fill: var(--muted);
+}
+.d-arrow line {
+  stroke: var(--graphite);
+  stroke-width: 2;
+}
+.steps li {
+  margin-bottom: var(--s2);
+}
+footer {
+  max-width: 1040px;
+  margin: var(--s8) auto 0;
+  padding: var(--s3);
+  border-top: 1px solid var(--grid);
+  font: var(--t-1) / 1.6 var(--mono);
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .stage {
+    grid-template-columns: 1fr;
+  }
+  h1 {
+    font-size: var(--t4);
+  }
+  main {
+    padding: var(--s3) var(--s2);
+  }
 }

@@ -25,24 +25,201 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
+    <a class="skip" href="#figure">Skip to the figure</a>
     <main id="app">
       <header class="hero">
         <p class="kicker">Meaning Budget Lab · Semantic CA Graph Pruning</p>
         <h1>One graph, every level of detail.</h1>
         <p class="claim">
-          Nodes whose neighbourhoods look alike collapse into super-nodes, level after level, so a retrieval
-          system can ask for the graph at any token budget and zoom in where the question is.
+          Nodes whose neighbourhoods look alike collapse into super-nodes, level after level. A retrieval
+          system asks for the graph at any token budget, and zooms in only where its question is.
         </p>
       </header>
-      <section class="figure" aria-label="Interactive figure">
+
+      <section id="figure" class="figure" aria-labelledby="figure-title">
+        <h2 id="figure-title" class="visually-hidden">Interactive figure</h2>
         <div class="controls">
-          <label for="budget">Token budget <output id="budget-out" data-testid="budget-out">512</output></label>
-          <input id="budget" data-testid="budget" type="range" min="0" max="5" step="1" value="3" />
+          <label class="budget" for="budget"
+            >Token budget <output id="budget-out" data-testid="budget-out" for="budget">400 tokens</output></label
+          >
+          <input id="budget" data-testid="budget" type="range" min="0" max="1000" step="1" value="500" />
         </div>
-        <canvas id="graph" data-testid="graph" width="960" height="540" role="img" aria-label="Graph view"></canvas>
-        <p class="status" data-testid="figure-status" aria-live="polite">loading</p>
+        <div class="controls">
+          <label for="query">Question</label>
+          <input
+            id="query"
+            data-testid="query"
+            type="search"
+            list="entity-names"
+            placeholder="Name an entity, then press Enter"
+            autocomplete="off"
+          />
+          <datalist id="entity-names"></datalist>
+          <select id="examples" data-testid="examples" aria-label="Example questions">
+            <option value="">Example questions…</option>
+          </select>
+          <button id="reset" data-testid="reset" type="button">Show levels</button>
+        </div>
+        <div class="stage">
+          <canvas
+            id="graph"
+            data-testid="graph"
+            role="img"
+            aria-label="The demo graph at the chosen budget. Click a super-node to zoom into its members."
+          ></canvas>
+          <div class="side">
+            <p class="status" data-testid="figure-status" aria-live="polite">loading</p>
+            <label class="visually-hidden" for="yaml">The context at this budget, as YAML</label>
+            <textarea id="yaml" class="yaml" data-testid="yaml" readonly spellcheck="false"></textarea>
+          </div>
+        </div>
+        <ul class="legend" id="type-legend" aria-label="Entity types"></ul>
+        <p class="note">
+          Drag the slider: below a level's full size the view morphs towards the next coarser level. Click a
+          super-node to open it. Name an entity to see the mixed-resolution cut: full detail near the question,
+          summaries far away. The demo graph is a seeded synthetic world of 600 entities.
+        </p>
+      </section>
+
+      <section aria-labelledby="abstract">
+        <h2 id="abstract">Abstract</h2>
+        <p>
+          We coarsen a knowledge graph with a cellular-automaton update: every node adopts the cluster of the
+          neighbours whose Weisfeiler–Lehman signatures resemble its own, synchronously, until the labelling is
+          stable; then the similarity threshold drops and it runs again. The result is a hierarchy of
+          super-nodes, each with an extractive summary linked to its members. A query-focused cut zooms from
+          the top level towards the entities a question names, guided by personalised PageRank on the
+          partially opened graph, and packs lines into any token budget. The hierarchy is stored as one
+          static archive of tiles that clients read with HTTP range requests.
+        </p>
+      </section>
+
+      <section aria-labelledby="method">
+        <h2 id="method">Method</h2>
+        <figure class="diagram">
+          <svg viewBox="0 0 720 200" role="img" aria-labelledby="diagram-title">
+            <title id="diagram-title">From WL signatures to levels to a budgeted cut</title>
+            <g class="d-box"><rect x="8" y="40" width="150" height="120" rx="8" /><text x="83" y="70">WL signatures</text><text x="83" y="94" class="d-small">type + relation colours,</text><text x="83" y="112" class="d-small">2 refinements, 512-d</text><text x="83" y="130" class="d-small">shell histograms</text></g>
+            <g class="d-box"><rect x="196" y="40" width="150" height="120" rx="8" /><text x="271" y="70">Automaton</text><text x="271" y="94" class="d-small">vote among similar</text><text x="271" y="112" class="d-small">2-hop neighbours,</text><text x="271" y="130" class="d-small">labels only decrease</text></g>
+            <g class="d-box"><rect x="384" y="40" width="150" height="120" rx="8" /><text x="459" y="70">Levels L0…Lk</text><text x="459" y="94" class="d-small">σ = 0.9, 0.8, …</text><text x="459" y="112" class="d-small">fan-out ≤ 8,</text><text x="459" y="130" class="d-small">summaries per node</text></g>
+            <g class="d-box accent"><rect x="572" y="40" width="140" height="120" rx="8" /><text x="642" y="70">Budgeted cut</text><text x="642" y="94" class="d-small">zoom to the query,</text><text x="642" y="112" class="d-small">PPR mass per token,</text><text x="642" y="130" class="d-small">tiles by range</text></g>
+            <g class="d-arrow"><line x1="160" y1="100" x2="192" y2="100" /><line x1="348" y1="100" x2="380" y2="100" /><line x1="536" y1="100" x2="568" y2="100" /></g>
+          </svg>
+        </figure>
+        <ol class="steps">
+          <li>
+            <strong>Signatures.</strong> Colours start from entity types and are refined twice with the sorted
+            multiset of (relation, direction, neighbour colour). A node's signature is a hashed histogram of the
+            colours within two hops, each distance shell normalised and weighted 2<sup>−d</sup>.
+          </li>
+          <li>
+            <strong>Automaton.</strong> Each node takes a vote among nodes within two hops whose cosine
+            similarity is at least σ, weighted by similarity, and adopts the winning label only when it is
+            smaller than its own. Labels never increase, so the synchronous update cannot oscillate; a cluster
+            admits at most eight members per level, strongest votes first.
+          </li>
+          <li>
+            <strong>Levels.</strong> σ steps down 0.9, 0.8, … 0; a pass that removes less than a tenth of the
+            nodes is not kept. Each super-node keeps a templated summary: member types, its dominant relation
+            target, key members by degree, and its links.
+          </li>
+          <li>
+            <strong>Cut.</strong> The frontier starts at the top level, opens the path to each query entity,
+            then opens the super-node with the most personalised PageRank mass on the frontier graph, one
+            expansion per four tokens of budget. Lines are packed by mass per character.
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <p data-testid="results-summary" id="results-summary">Loading the committed results…</p>
+        <div id="recall-chart" class="chart-host"></div>
+        <div id="recall-table" class="table-host"></div>
+        <div id="bytes-host"></div>
+      </section>
+
+      <section aria-labelledby="prior">
+        <h2 id="prior">Prior art and what is different</h2>
+        <p>
+          Novelty status: we found no direct prior art for level-of-detail tiles of a knowledge graph used as a
+          retrieval backend (searches in November 2026); this is a hypothesis, not a claim of priority.
+        </p>
+        <ul>
+          <li>
+            <a href="https://arxiv.org/abs/2404.16130">GraphRAG community summaries</a> (Leiden communities,
+            summarised per level).
+          </li>
+          <li>
+            Graph coarsening literature, for example
+            <a href="https://arxiv.org/abs/1808.10650">Loukas, Graph reduction with spectral and cut guarantees</a>.
+          </li>
+          <li>
+            Map vector tiles and <a href="https://github.com/protomaps/PMTiles">PMTiles</a>: single-file tiled
+            archives on static hosting, read by range request.
+          </li>
+          <li>
+            <a href="https://www.jmlr.org/papers/v12/shervashidze11a.html">Weisfeiler–Lehman graph kernels</a>
+            (the colour refinement behind our signatures).
+          </li>
+        </ul>
+        <p>
+          What is ours: coarsening by a deterministic local automaton over WL signatures, a query-focused cut
+          that a client computes from tiles alone, and the knowledge-graph tile archive (<code>.kgt</code>) with
+          content-addressed tiles, served at no cost from static hosting.
+        </p>
+      </section>
+
+      <section aria-labelledby="limits">
+        <h2 id="limits">Honest limits</h2>
+        <ul id="limits-list">
+          <li>
+            The benchmark world is synthetic. Support recall counts a fact as supported only when its subject's
+            entity line is shown; it does not measure what a language model does with the context.
+          </li>
+          <li>
+            On this task the hierarchy does not beat a flat personalised PageRank over the whole graph, and the
+            WL-based hierarchy does not beat Leiden communities of matched size. The hierarchy pays off in what a
+            client must download, not in recall.
+          </li>
+          <li>
+            WL signatures group entities by structural role (people with people, cities with cities), so the
+            top levels read as role summaries rather than topical communities.
+          </li>
+          <li>Token counts use the programme's estimator (characters divided by four), not a real tokenizer.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="reproduce">
+        <h2 id="reproduce">Reproduce</h2>
+        <pre><code>git clone https://github.com/sharkkyyy10/semantic-ca-graph-pruning
+cd semantic-ca-graph-pruning
+bash scripts/setup.sh
+.venv/bin/scagp bench --full --out results/mbb.json
+.venv/bin/scagp export-demo --out site/public/data/hierarchy.json
+bash scripts/check.sh</code></pre>
+      </section>
+
+      <section aria-labelledby="cite">
+        <h2 id="cite">Cite</h2>
+        <p>
+          See <a href="https://github.com/sharkkyyy10/semantic-ca-graph-pruning/blob/main/CITATION.cff">CITATION.cff</a>
+          in the repository.
+        </p>
       </section>
     </main>
+    <footer>
+      <p>
+        Part of the Meaning Budget programme. Sibling repositories:
+        <a href="https://github.com/sharkkyyy10/graphdiet">GraphDiet</a>,
+        <a href="https://github.com/sharkkyyy10/chronos-reverse">ChronosReverse</a>,
+        <a href="https://github.com/sharkkyyy10/laplace-daemon">Laplace Daemon</a>,
+        <a href="https://github.com/sharkkyyy10/holographic-eigen-lattice">Holographic Eigen-Lattice</a>,
+        <a href="https://github.com/sharkkyyy10/neuro-symbolic-origami">Neuro-Symbolic Origami</a>,
+        <a href="https://github.com/sharkkyyy10/semantic-interceptor">Semantic Interceptor</a>.
+        Source: <a href="https://github.com/sharkkyyy10/semantic-ca-graph-pruning">github.com/sharkkyyy10/semantic-ca-graph-pruning</a>.
+      </p>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
