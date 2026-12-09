@@ -1,0 +1,63 @@
+{
+  "protocol": "semantic-ca-graph-pruning",
+  "task": "bytes_downloaded_by_a_tile_client",
+  "hierarchy": "ours (pure WL signatures), mixed cut",
+  "requests_per_question": "header, trailer, meta, a locator page per query entity, one per expansion",
+  "questions_per_world": 40,
+  "budgets": [
+    64,
+    256,
+    1024
+  ],
+  "rows": [
+    {
+      "entities": 1000,
+      "facts": 2166,
+      "graph_json_gzip": 20409,
+      "archive": 206094,
+      "mean_bytes": {
+        "64": 22770,
+        "256": 50136,
+        "1024": 126999
+      },
+      "ratio_to_graph": {
+        "64": 1.116,
+        "256": 2.457,
+        "1024": 6.223
+      }
+    },
+    {
+      "entities": 4000,
+      "facts": 8658,
+      "graph_json_gzip": 83120,
+      "archive": 915821,
+      "mean_bytes": {
+        "64": 35587,
+        "256": 80859,
+        "1024": 215925
+      },
+      "ratio_to_graph": {
+        "64": 0.428,
+        "256": 0.973,
+        "1024": 2.598
+      }
+    },
+    {
+      "entities": 16000,
+      "facts": 34688,
+      "graph_json_gzip": 349857,
+      "archive": 4280029,
+      "mean_bytes": {
+        "64": 67772,
+        "256": 165484,
+        "1024": 390102
+      },
+      "ratio_to_graph": {
+        "64": 0.194,
+        "256": 0.473,
+        "1024": 1.115
+      }
+    }
+  ],
+  "generated_by": "scagp scale --out results/scaling.json"
+}

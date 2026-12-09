@@ -108,3 +108,17 @@ def test_cli_surfaces_time_travel_unless_switched_off(
     assert moonshot_enabled()
     monkeypatch.setenv("MOONSHOT", "0")
     assert not moonshot_enabled()
+
+
+def test_the_chain_ablation_only_empties_chains(tmp_path: Path) -> None:
+    from scagp.archive import append_version
+
+    _, _, h1, _ = graphs()
+    path = tmp_path / "nochain.kgt"
+    append_version(path, Cutter(h1), "x", strip_chains=True)
+    records = Archive.open(path).records()
+    full = build_records(Cutter(h1))
+    assert all(chain == [] for r in records.values() for _, _, chain in r["e"])
+    assert {k: [e[:2] for e in r["e"]] for k, r in strip_refs(records).items()} == {
+        k: [e[:2] for e in r["e"]] for k, r in full.items()
+    }

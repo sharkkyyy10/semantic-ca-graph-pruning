@@ -195,6 +195,35 @@ def churn_study(out: Path, command: str, entities: int = CHURN_ENTITIES) -> dict
         "rows": rows,
         "generated_by": command,
     }
+    doc["diagnosis"] = _diagnose(old, evolve(old, new_people=0, moves=2, seed=3))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
     return doc
+
+
+def _diagnose(old: KG, new: KG) -> dict[str, Any]:
+    """Why two moves rewrite most of our archive: which levels move, and what the partial chains cost."""
+    import tempfile
+
+    import numpy as np
+
+    from scagp.hierarchy import build_hierarchy
+
+    a, b = build_hierarchy(old), build_hierarchy(new)
+    stable = []
+    for level in range(1, min(a.depth, b.depth)):
+        la, lb = a.levels[level], b.levels[level]
+        same = la.cluster_ids[la.assign[: old.n]] == lb.cluster_ids[lb.assign[: old.n]]
+        stable.append(round(float(np.mean(same)), 3))
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "nochain.kgt"
+        first = append_version(path, Cutter(a), "before", strip_chains=True)
+        second = append_version(path, Cutter(b), "after", strip_chains=True)
+    return {
+        "edit": {"moves": 2, "joins": 0},
+        "levels_before": [lv.k for lv in a.levels],
+        "levels_after": [lv.k for lv in b.levels],
+        "share_of_entities_keeping_their_cluster_by_level": stable,
+        "growth_without_partial_chains": round(second.bytes_added / first.size, 3),
+        "new_blocks_without_partial_chains": [second.new_blocks, second.blocks],
+    }

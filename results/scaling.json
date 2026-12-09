@@ -1,6 +1,8 @@
 {
   "protocol": "semantic-ca-graph-pruning",
   "task": "bytes_downloaded_by_a_tile_client",
+  "hierarchy": "ours (pure WL signatures), mixed cut",
+  "requests_per_question": "header, trailer, meta, a locator page per query entity, one per expansion",
   "questions_per_world": 40,
   "budgets": [
     64,

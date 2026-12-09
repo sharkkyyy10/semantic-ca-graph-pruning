@@ -210,11 +210,15 @@ def strip_refs(records: dict[TileKey, dict[str, Any]]) -> dict[TileKey, dict[str
     return {k: {f: v for f, v in r.items() if f != "b"} for k, r in records.items()}
 
 
-def append_version(path: Path, cutter: Cutter, label: str = "") -> AppendResult:
+def append_version(
+    path: Path, cutter: Cutter, label: str = "", *, strip_chains: bool = False
+) -> AppendResult:
     """Append one version of ``cutter``'s hierarchy (creating the file when needed).
 
     Blocks already in the file are shared, not rewritten, so appending an unchanged graph adds only a meta
-    block, a directory and a trailer.
+    block, a directory and a trailer. ``strip_chains`` empties the edges' partial chains: such an archive
+    cannot be read correctly, and exists only to measure how much of the churn between versions the chains
+    cause.
     """
     existing = path.read_bytes() if path.exists() else b""
     known: dict[bytes, tuple[int, int]] = {}
@@ -247,6 +251,9 @@ def append_version(path: Path, cutter: Cutter, label: str = "") -> AppendResult:
         return entry
 
     records = build_records(cutter)
+    if strip_chains:
+        for rec in records.values():
+            rec["e"] = [[x, w, []] for x, w, _ in rec["e"]]
     kids_of = family(cutter)
     # children are always at lower levels, so writing bundles level by level fills every child's "b" first
     for key in sorted(kids_of):

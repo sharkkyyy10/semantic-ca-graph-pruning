@@ -26,6 +26,15 @@ async function source() {
 }
 const golden = JSON.parse(readFileSync(join(root, "src/fixtures/cut-golden.json"), "utf8")) as Golden[];
 
+describe("site data", () => {
+  it("serves exact copies of the committed result files", () => {
+    for (const f of ["mbb.json", "scaling.json", "versions.json"]) {
+      const served = readFileSync(join(root, "public/data", f), "utf8");
+      expect(served).toBe(readFileSync(join(root, "..", "results", f), "utf8"));
+    }
+  });
+});
+
 describe("mixed cut (TypeScript port)", () => {
   it("reproduces the Python reference cuts exactly", async () => {
     expect(golden.length).toBeGreaterThan(0);

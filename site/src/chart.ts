@@ -1,7 +1,7 @@
 import type { Mbb } from "./data";
 
 /** Fixed categorical order (validated: lightness band, chroma, CVD and normal-vision separation pass). */
-export const SERIES = ["#1F6FB2", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"];
+export const SERIES = ["#1F6FB2", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"];
 
 export const LABELS: Record<string, string> = {
   "ours:mixed": "Ours, mixed cut",
@@ -213,7 +213,7 @@ export function bytesChart(host: HTMLElement, mbb: Mbb): void {
     xLabel: "Token budget (tokens, log scale)",
     yLabel: "Downloaded per question (kB)",
     xTicks: budgets,
-    yMax: Math.ceil(max / 10000) * 10,
+    yMax: Math.ceil(max / 40000) * 40,
     yFormat: (v) => v.toFixed(0),
     series: runs
       .filter((r) => r.method !== "ours:uniform" && r.method !== "baseline:random_cut")

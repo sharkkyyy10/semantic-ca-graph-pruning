@@ -83,7 +83,8 @@
         <p class="note">
           Drag the slider: below a level's full size the view morphs towards the next coarser level. Click a
           super-node to open it. Name an entity to see the mixed-resolution cut: full detail near the question,
-          summaries far away. The demo graph is a seeded synthetic world of 600 entities.
+          summaries far away. The version slider replays the cut on earlier versions of the graph, read from the
+          same archive. The demo graph is a seeded synthetic world; the level view shows its newest version.
         </p>
       </section>
 
@@ -143,6 +144,8 @@
         <div id="recall-chart" class="chart-host"></div>
         <div id="recall-table" class="table-host"></div>
         <div id="bytes-host"></div>
+        <div id="scaling-host" class="table-host"></div>
+        <div id="versions-host" class="table-host"></div>
       </section>
 
       <section aria-labelledby="prior">
@@ -168,11 +171,13 @@
             <a href="https://www.jmlr.org/papers/v12/shervashidze11a.html">Weisfeiler–Lehman graph kernels</a>
             (the colour refinement behind our signatures).
           </li>
+          <li>Content-addressed storage (git) and versioned datasets, for the time-travel archive.</li>
         </ul>
         <p>
           What is ours: coarsening by a deterministic local automaton over WL signatures, a query-focused cut
-          that a client computes from tiles alone, and the knowledge-graph tile archive (<code>.kgt</code>) with
-          content-addressed tiles, served at no cost from static hosting.
+          that a client computes from fetched tiles once it knows the query entities, and the knowledge-graph tile
+          archive (<code>.kgt</code>) with content-addressed tiles, served from free static hosting with no query
+          server.
         </p>
       </section>
 
@@ -184,13 +189,19 @@
             entity line is shown; it does not measure what a language model does with the context.
           </li>
           <li>
-            On this task the hierarchy does not beat a flat personalised PageRank over the whole graph, and the
-            WL-based hierarchy does not beat Leiden communities of matched size. The hierarchy pays off in what a
-            client must download, not in recall.
+            The WL hierarchy is the weakest mixed cut at the tightest budget: at 64 tokens it trails our automaton
+            on random similarities clearly, and Leiden and flat PageRank with overlapping intervals. Our hypothesis
+            is that WL colours group entities by role; blending neighbour identities into the signature closes the
+            gap. No hierarchy shows a clear recall advantage over flat PageRank.
           </li>
           <li>
-            WL signatures group entities by structural role (people with people, cities with cities), so the
-            top levels read as role summaries rather than topical communities.
+            Tiles pay off only when the graph is large compared with the budget: on the 2,000-entity world our tile
+            client fetches less than the whole gzipped graph only at 64 tokens, Leiden's more compact hierarchy
+            through 256 tokens, and the archives are 9 to 11 times the size of the gzipped graph.
+          </li>
+          <li>
+            Versions share unchanged blocks, but a small edit still rewrites most of the archive, because records
+            name their neighbours' ancestors and the top levels move.
           </li>
           <li>Token counts use the programme's estimator (characters divided by four), not a real tokenizer.</li>
         </ul>

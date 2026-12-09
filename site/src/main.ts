@@ -123,5 +123,105 @@ async function initResults(): Promise<void> {
   }
 }
 
+interface Scaling {
+  generated_by: string;
+  budgets: number[];
+  rows: { entities: number; graph_json_gzip: number; mean_bytes: Record<string, number> }[];
+}
+
+interface Versions {
+  generated_by: string;
+  entities: number;
+  rows: {
+    moves: number;
+    joins: number;
+    hierarchy: string;
+    new_blocks: number;
+    blocks: number;
+    growth: number;
+  }[];
+}
+
+function table(caption: string, head: string[], rows: string[][], note: string): HTMLElement {
+  const wrap = document.createElement("div");
+  const el = document.createElement("table");
+  const cap = document.createElement("caption");
+  cap.textContent = caption;
+  const tr = document.createElement("tr");
+  for (const h of head) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = h;
+    tr.append(th);
+  }
+  const thead = document.createElement("thead");
+  thead.append(tr);
+  const tbody = document.createElement("tbody");
+  for (const r of rows) {
+    const row = document.createElement("tr");
+    r.forEach((v, i) => {
+      const cell = document.createElement(i === 0 ? "th" : "td");
+      if (i === 0) cell.setAttribute("scope", "row");
+      cell.textContent = v;
+      row.append(cell);
+    });
+    tbody.append(row);
+  }
+  el.append(cap, thead, tbody);
+  const p = document.createElement("p");
+  p.className = "note";
+  p.textContent = note;
+  wrap.append(el, p);
+  return wrap;
+}
+
+const HIERARCHY: Record<string, string> = {
+  ours: "Ours (WL)",
+  ours_identity: "Ours + identity",
+  leiden: "Leiden",
+  random_similarity: "Random similarity",
+};
+
+const kb = (b: number) => `${(b / 1000).toFixed(1)} kB`;
+
+async function initExtraResults(): Promise<void> {
+  try {
+    const s = await loadJson<Scaling>("/data/scaling.json");
+    $<HTMLDivElement>("#scaling-host").replaceChildren(
+      table(
+        "Bytes a tile client downloads, against the whole gzipped graph, as the world grows",
+        ["Entities", "Whole graph", ...s.budgets.map((b) => `Tiles at ${b} tokens`)],
+        s.rows.map((r) => [
+          r.entities.toLocaleString("en"),
+          kb(r.graph_json_gzip),
+          ...s.budgets.map((b) => {
+            const v = r.mean_bytes[String(b)] ?? 0;
+            return `${kb(v)} (${(v / r.graph_json_gzip).toFixed(2)}×)`;
+          }),
+        ]),
+        `Source: results/scaling.json (${s.generated_by}).`,
+      ),
+    );
+    const v = await loadJson<Versions>("/data/versions.json");
+    $<HTMLDivElement>("#versions-host").replaceChildren(
+      table(
+        `Archive growth when the ${v.entities.toLocaleString("en")}-entity graph changes`,
+        ["Hierarchy", "Edit", "New blocks", "Growth"],
+        v.rows.map((r) => [
+          HIERARCHY[r.hierarchy] ?? r.hierarchy,
+          r.moves === 0 && r.joins === 0 ? "none" : `${r.moves} moved, ${r.joins} joined`,
+          `${r.new_blocks} of ${r.blocks}`,
+          `${(r.growth * 100).toFixed(1)}%`,
+        ]),
+        `Source: results/versions.json (${v.generated_by}). Growth is the bytes the new version adds, as a share of the first version.`,
+      ),
+    );
+  } catch (e) {
+    $<HTMLDivElement>("#scaling-host").textContent =
+      `could not load the scaling results (${(e as Error).message})`;
+  }
+}
+
 void initFigure();
+void initExtraResults();
 void initResults();

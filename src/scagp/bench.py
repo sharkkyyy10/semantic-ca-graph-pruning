@@ -141,6 +141,8 @@ def scaling(out: Path, command: str, sizes: tuple[int, ...] = SCALE_SIZES) -> di
     doc = {
         "protocol": "semantic-ca-graph-pruning",
         "task": "bytes_downloaded_by_a_tile_client",
+        "hierarchy": "ours (pure WL signatures), mixed cut",
+        "requests_per_question": "header, trailer, meta, a locator page per query entity, one per expansion",
         "questions_per_world": SCALE_QUESTIONS,
         "budgets": list(SCALE_BUDGETS),
         "rows": rows,
