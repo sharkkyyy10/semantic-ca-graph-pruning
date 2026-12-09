@@ -18,18 +18,40 @@ function $<T extends HTMLElement>(sel: string): T {
   return node;
 }
 
-/** Tiles come from the static archive by range request; one archive (and tile cache) for the page. */
-async function makeSource(demo: Demo): Promise<() => TileSource> {
+/** Tiles come from the static archive by range request; one archive (and block cache) for every version. */
+function makeSource(demo: Demo): (version: number) => Promise<TileSource> {
   const archive = new KgtArchive(`/data/${demo.archive}`);
-  const view: KgtView = await archive.view();
-  return () => view;
+  return async (version: number): Promise<KgtView> => archive.view(version > 0 ? version : undefined);
+}
+
+/** Time travel is on unless the site is built with VITE_MOONSHOT=0. */
+const MOONSHOT = import.meta.env.VITE_MOONSHOT !== "0";
+
+function initVersions(demo: Demo): HTMLInputElement | null {
+  const box = $<HTMLDivElement>("#version-controls");
+  const versions = demo.versions ?? [];
+  if (!MOONSHOT || versions.length < 2) {
+    box.hidden = true;
+    return null;
+  }
+  const input = $<HTMLInputElement>("#version");
+  const out = $<HTMLOutputElement>("#version-out");
+  input.max = String(versions.length);
+  input.value = String(versions.length);
+  const show = () => {
+    const v = versions[Number(input.value) - 1];
+    out.textContent = v ? `${v.version} of ${versions.length}: ${v.label}` : "latest";
+  };
+  input.addEventListener("input", show);
+  show();
+  return input;
 }
 
 async function initFigure(): Promise<void> {
   const status = $<HTMLParagraphElement>("[data-testid=figure-status]");
   try {
     const demo = await loadJson<Demo>("/data/hierarchy.json");
-    const source = await makeSource(demo);
+    const source = makeSource(demo);
     const fig = new Figure({
       demo,
       source,
@@ -41,6 +63,7 @@ async function initFigure(): Promise<void> {
       query: $<HTMLInputElement>("#query"),
       reset: $<HTMLButtonElement>("#reset"),
       motion: !reduced,
+      version: initVersions(demo),
     });
     const names = $<HTMLDataListElement>("#entity-names");
     for (const n of demo.names) {

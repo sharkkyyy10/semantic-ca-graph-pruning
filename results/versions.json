@@ -1,0 +1,168 @@
+{
+  "protocol": "semantic-ca-graph-pruning",
+  "task": "archive_growth_per_edit",
+  "entities": 2000,
+  "rows": [
+    {
+      "moves": 0,
+      "joins": 0,
+      "hierarchy": "ours",
+      "blocks": 983,
+      "new_blocks": 0,
+      "first_version_bytes": 439462,
+      "bytes_added": 33747,
+      "growth": 0.077
+    },
+    {
+      "moves": 0,
+      "joins": 0,
+      "hierarchy": "ours_identity",
+      "blocks": 1142,
+      "new_blocks": 0,
+      "first_version_bytes": 448671,
+      "bytes_added": 38994,
+      "growth": 0.087
+    },
+    {
+      "moves": 0,
+      "joins": 0,
+      "hierarchy": "leiden",
+      "blocks": 817,
+      "new_blocks": 0,
+      "first_version_bytes": 352919,
+      "bytes_added": 28258,
+      "growth": 0.08
+    },
+    {
+      "moves": 0,
+      "joins": 0,
+      "hierarchy": "random_similarity",
+      "blocks": 831,
+      "new_blocks": 0,
+      "first_version_bytes": 381335,
+      "bytes_added": 28708,
+      "growth": 0.075
+    },
+    {
+      "moves": 2,
+      "joins": 0,
+      "hierarchy": "ours",
+      "blocks": 994,
+      "new_blocks": 978,
+      "first_version_bytes": 439462,
+      "bytes_added": 435654,
+      "growth": 0.991
+    },
+    {
+      "moves": 2,
+      "joins": 0,
+      "hierarchy": "ours_identity",
+      "blocks": 1146,
+      "new_blocks": 711,
+      "first_version_bytes": 448671,
+      "bytes_added": 332381,
+      "growth": 0.741
+    },
+    {
+      "moves": 2,
+      "joins": 0,
+      "hierarchy": "leiden",
+      "blocks": 821,
+      "new_blocks": 772,
+      "first_version_bytes": 352919,
+      "bytes_added": 337835,
+      "growth": 0.957
+    },
+    {
+      "moves": 2,
+      "joins": 0,
+      "hierarchy": "random_similarity",
+      "blocks": 859,
+      "new_blocks": 859,
+      "first_version_bytes": 381335,
+      "bytes_added": 390371,
+      "growth": 1.024
+    },
+    {
+      "moves": 8,
+      "joins": 5,
+      "hierarchy": "ours",
+      "blocks": 998,
+      "new_blocks": 986,
+      "first_version_bytes": 439462,
+      "bytes_added": 433139,
+      "growth": 0.986
+    },
+    {
+      "moves": 8,
+      "joins": 5,
+      "hierarchy": "ours_identity",
+      "blocks": 1151,
+      "new_blocks": 896,
+      "first_version_bytes": 448671,
+      "bytes_added": 388398,
+      "growth": 0.866
+    },
+    {
+      "moves": 8,
+      "joins": 5,
+      "hierarchy": "leiden",
+      "blocks": 822,
+      "new_blocks": 761,
+      "first_version_bytes": 352919,
+      "bytes_added": 333487,
+      "growth": 0.945
+    },
+    {
+      "moves": 8,
+      "joins": 5,
+      "hierarchy": "random_similarity",
+      "blocks": 824,
+      "new_blocks": 824,
+      "first_version_bytes": 381335,
+      "bytes_added": 380253,
+      "growth": 0.997
+    },
+    {
+      "moves": 40,
+      "joins": 20,
+      "hierarchy": "ours",
+      "blocks": 1027,
+      "new_blocks": 1021,
+      "first_version_bytes": 439462,
+      "bytes_added": 454381,
+      "growth": 1.034
+    },
+    {
+      "moves": 40,
+      "joins": 20,
+      "hierarchy": "ours_identity",
+      "blocks": 1157,
+      "new_blocks": 1021,
+      "first_version_bytes": 448671,
+      "bytes_added": 427526,
+      "growth": 0.953
+    },
+    {
+      "moves": 40,
+      "joins": 20,
+      "hierarchy": "leiden",
+      "blocks": 832,
+      "new_blocks": 811,
+      "first_version_bytes": 352919,
+      "bytes_added": 358046,
+      "growth": 1.015
+    },
+    {
+      "moves": 40,
+      "joins": 20,
+      "hierarchy": "random_similarity",
+      "blocks": 820,
+      "new_blocks": 820,
+      "first_version_bytes": 381335,
+      "bytes_added": 378603,
+      "growth": 0.993
+    }
+  ],
+  "generated_by": "scagp churn --out results/versions.json"
+}

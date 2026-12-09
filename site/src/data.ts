@@ -21,6 +21,7 @@ export interface Demo {
   questions: { text: string; query: number[] }[];
   names: string[];
   archive: string;
+  versions?: { version: number; label: string; entities: number }[];
 }
 
 export interface MbbPoint {

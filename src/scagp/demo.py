@@ -15,15 +15,16 @@ from typing import Any
 
 import numpy as np
 
-from scagp.archive import write_archive
 from scagp.budget import Cutter
 from scagp.datasets import make_world
 from scagp.hierarchy import Hierarchy, build_hierarchy
 from scagp.tiles import LOCATOR_PAGE
+from scagp.versions import churn, world_versions
 
 DEMO_ENTITIES = 600
 DEMO_SEED = 7
 ARCHIVE_NAME = "hierarchy.kgt"
+VERSION_LABELS = ("seed world", "8 people moved, 5 joined", "8 more moved, 5 more joined")
 
 
 def pack_circles(radii: list[float]) -> tuple[list[tuple[float, float]], float]:
@@ -154,7 +155,9 @@ def export(
     out: Path, entities: int = DEMO_ENTITIES, seed: int = DEMO_SEED, golden_out: Path | None = None
 ) -> dict[str, Any]:
     world = make_world(entities, 40, seed)
-    hier = build_hierarchy(world.kg)
+    graphs = world_versions(world)
+    hiers = [build_hierarchy(g) for g in graphs]
+    hier = hiers[-1]
     cutter = Cutter(hier)
     layouts, radii = level_layouts(hier)
     kg = hier.kg
@@ -202,10 +205,15 @@ def export(
         ],
         "names": list(kg.names),
         "archive": out.with_name(ARCHIVE_NAME).name,
+        "versions": [
+            {"version": i + 1, "label": lab, "entities": g.n}
+            for i, (lab, g) in enumerate(zip(VERSION_LABELS, graphs, strict=False))
+        ],
     }
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, separators=(",", ":")) + "\n", encoding="utf-8")
-    write_archive(out.with_name(ARCHIVE_NAME), cutter, label="demo")
+    archive = out.with_name(ARCHIVE_NAME)
+    churn(archive, hiers, list(VERSION_LABELS[: len(hiers)]))
     if golden_out is not None:
         queries = [q["query"] for q in doc["questions"][:4]]
         golden_out.parent.mkdir(parents=True, exist_ok=True)

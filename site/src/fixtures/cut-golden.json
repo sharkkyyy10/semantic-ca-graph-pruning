@@ -4,48 +4,60 @@
    36
   ],
   "budget": 64,
-  "tokens": 63,
-  "text": "- Thothpund: city\n- S1.242: \"4 people, mostly born_in Thothpund; key: Hund Housmand, Niort Mealtol, Nith Dexdound; links: born_in, works_at\"\n- S4.0: \"12 cities; key: Jalshend, Momhom, Volbairt\"\n- S5.17: \"5 cities; key: Sainbrais, Niotun, Liothsaim\"\n",
+  "tokens": 64,
+  "text": "- Thothpund: city\n- Vaishur: city\n- S4.0: \"10 cities; key: Sainbrais, Vaththail, Mailsux\"\n- S4.248: \"10 people, often born_in Sainbrais; key: Ter Thinfol, Mind Leammean, Zeart Cortgirt; links: born_in, ceo_of\"\n- Vuxtheas: city\n- Torix: city\n- Momhom: city\n",
   "shown": [
    [
     0,
     36
    ],
    [
-    1,
-    242
+    0,
+    6
    ],
    [
     4,
     0
    ],
    [
-    5,
-    17
+    4,
+    248
+   ],
+   [
+    0,
+    16
+   ],
+   [
+    0,
+    35
+   ],
+   [
+    0,
+    19
    ]
   ],
   "expanded": [
-   "10:5",
-   "11:0",
+   "10:0",
+   "1:242",
    "2:242",
-   "3:242",
    "3:256",
+   "3:63",
    "4:242",
-   "4:244",
-   "4:262",
-   "4:4",
-   "4:63",
+   "4:252",
+   "4:43",
+   "4:7",
    "5:0",
-   "5:244",
-   "5:63",
+   "5:242",
+   "5:247",
+   "5:252",
+   "5:42",
    "6:0",
-   "6:35",
-   "6:9",
-   "7:35",
-   "7:9",
-   "8:0",
-   "8:35",
-   "9:35"
+   "6:244",
+   "6:42",
+   "7:0",
+   "7:40",
+   "8:40",
+   "9:29"
   ],
   "pages": [
    0
@@ -57,7 +69,7 @@
   ],
   "budget": 256,
   "tokens": 256,
-  "text": "- Thothpund: city\n- Haircain: city\n- Vuxtheas: city\n- Feaxthain Health: company; located_in Thothpund; supplies Miongairt Motors; makes Thaix Pro\n- Vaishur: city\n- Dandnain Media: company; located_in Thothpund; makes Bax Core\n- Pouthjir Energy: company; located_in Thothpund; makes Zind Go\n- Listur Systems: company; located_in Thothpund; supplies Ziongind Bank; makes Nan Lite\n- Tox Vulrond: person; born_in Thothpund; works_at Hartsund Logistics\n- Hartsund Logistics: company; located_in Vaishur; supplies Pouthjir Energy; makes Thand Lite\n- Niort Mealtol: person; born_in Thothpund; works_at Shincix Works\n- Tor Kourseart: person; born_in Thothpund; works_at Hartsund Logistics\n- Nith Dexdound: person; born_in Thothpund; works_at Virtkeart Motors\n- Hund Housmand: person; born_in Thothpund; works_at Couthtiond Health\n- Shertse: city\n- Veal Shathnert: person; born_in Thothpund; works_at Feaxthain Health; mentored Goux Nornel\n- Lairt Brumjurt: person; born_in Thothpund; works_at Listur Systems; mentored Gox Bramtath\n",
+  "text": "- Thothpund: city\n- Haircain: city\n- Vuxtheas: city\n- Feaxthain Health: company; located_in Thothpund; supplies Miongairt Motors; makes Thaix Pro\n- Pouthjir Energy: company; located_in Thothpund; makes Zind Go\n- Dandnain Media: company; located_in Thothpund; makes Bax Core\n- Listur Systems: company; located_in Thothpund; supplies Ziongind Bank; makes Nan Lite\n- Vaishur: city\n- Tox Vulrond: person; born_in Thothpund; works_at Hartsund Logistics\n- Hartsund Logistics: company; located_in Vaishur; supplies Pouthjir Energy; makes Thand Lite\n- Niort Mealtol: person; born_in Thothpund; works_at Shincix Works\n- Nith Dexdound: person; born_in Thothpund; works_at Virtkeart Motors\n- Tor Kourseart: person; born_in Thothpund; works_at Hartsund Logistics\n- Hund Housmand: person; born_in Thothpund; works_at Couthtiond Health\n- Shertse: city\n- Veal Shathnert: person; born_in Thothpund; works_at Feaxthain Health; mentored Goux Nornel\n- Lairt Brumjurt: person; born_in Thothpund; works_at Listur Systems; mentored Gox Bramtath\n",
   "shown": [
    [
     0,
@@ -77,7 +89,7 @@
    ],
    [
     0,
-    6
+    112
    ],
    [
     0,
@@ -85,11 +97,11 @@
    ],
    [
     0,
-    112
+    77
    ],
    [
     0,
-    77
+    6
    ],
    [
     0,
@@ -105,11 +117,11 @@
    ],
    [
     0,
-    563
+    501
    ],
    [
     0,
-    501
+    563
    ],
    [
     0,
@@ -129,75 +141,75 @@
    ]
   ],
   "expanded": [
-   "10:5",
-   "11:0",
+   "10:0",
    "1:242",
    "1:290",
    "1:299",
+   "1:370",
    "1:376",
    "1:399",
-   "1:404",
    "1:514",
+   "1:63",
    "1:70",
    "1:82",
-   "1:89",
-   "1:98",
    "2:242",
    "2:256",
    "2:257",
    "2:265",
    "2:269",
-   "2:282",
-   "2:284",
+   "2:279",
    "2:287",
+   "2:290",
+   "2:317",
    "2:334",
    "2:466",
-   "2:72",
-   "2:9",
-   "2:98",
-   "3:242",
+   "2:63",
+   "2:78",
+   "3:105",
+   "3:112",
+   "3:252",
    "3:256",
-   "3:262",
-   "3:284",
+   "3:266",
+   "3:269",
+   "3:279",
    "3:287",
    "3:4",
    "3:40",
+   "3:43",
    "3:57",
-   "3:6",
    "3:63",
-   "3:7",
-   "3:70",
-   "3:72",
+   "3:66",
    "3:77",
-   "3:86",
-   "3:88",
+   "3:89",
    "3:9",
+   "4:0",
    "4:242",
-   "4:244",
-   "4:262",
-   "4:4",
-   "4:40",
-   "4:60",
-   "4:63",
-   "4:9",
+   "4:248",
+   "4:252",
+   "4:268",
+   "4:280",
+   "4:42",
+   "4:43",
+   "4:66",
+   "4:7",
+   "4:77",
+   "4:98",
    "5:0",
-   "5:172",
-   "5:244",
-   "5:266",
-   "5:50",
-   "5:51",
-   "5:63",
-   "5:9",
+   "5:143",
+   "5:242",
+   "5:247",
+   "5:252",
+   "5:42",
+   "5:56",
+   "5:57",
    "6:0",
-   "6:245",
-   "6:35",
-   "6:64",
-   "6:9",
-   "7:35",
-   "7:9",
-   "8:0",
-   "8:35",
-   "9:35"
+   "6:244",
+   "6:42",
+   "7:0",
+   "7:40",
+   "7:48",
+   "8:40",
+   "9:29"
   ],
   "pages": [
    0
@@ -209,7 +221,7 @@
   ],
   "budget": 1024,
   "tokens": 1024,
-  "text": "- Thothpund: city\n- Haircain: city\n- Vuxtheas: city\n- Feaxthain Health: company; located_in Thothpund; supplies Miongairt Motors; makes Thaix Pro\n- Vaishur: city\n- Dandnain Media: company; located_in Thothpund; makes Bax Core\n- Pouthjir Energy: company; located_in Thothpund; makes Zind Go\n- Listur Systems: company; located_in Thothpund; supplies Ziongind Bank; makes Nan Lite\n- Tox Vulrond: person; born_in Thothpund; works_at Hartsund Logistics\n- Hartsund Logistics: company; located_in Vaishur; supplies Pouthjir Energy; makes Thand Lite\n- Niort Mealtol: person; born_in Thothpund; works_at Shincix Works\n- Nith Dexdound: person; born_in Thothpund; works_at Virtkeart Motors\n- Tor Kourseart: person; born_in Thothpund; works_at Hartsund Logistics\n- Ziongind Bank: company; located_in Thothpund; supplies Couthtiond Health, Virtkeart Motors; makes Daith One\n- Shertse: city\n- Hund Housmand: person; born_in Thothpund; works_at Couthtiond Health\n- Pun Nengou: person; born_in Thothpund; works_at Hartsund Logistics; mentored Tox Vulrond, Haind Nalnor\n- Veal Shathnert: person; born_in Thothpund; works_at Feaxthain Health; mentored Goux Nornel\n- Lairt Brumjurt: person; born_in Thothpund; works_at Listur Systems; mentored Gox Bramtath\n- Ceand Bruxduth: person; born_in Thothpund; ceo_of Feaxthain Health; founded Feaxthain Health; works_at Feaxthain Health\n- Couthtiond Health: company; located_in Haircain; makes Nios Go\n- Thind Rolben: person; born_in Thothpund; founded Jairbrond Systems; works_at Jairbrond Systems\n- Bax Core: product\n- Bren Leartshound: person; born_in Thothpund; works_at Virtkeart Motors; mentored Hal Beandbrirt\n- Virtkeart Motors: company; located_in Haircain; supplies Sheaxkean Energy, Shoxfair Works; makes Hurt X\n- Taith Lenpu: person; born_in Thothpund; ceo_of Zaltax Logistics; founded Zaltax Logistics; works_at Zaltax Logistics\n- Thaix Pro: product\n- Shincix Works: company; located_in Vaishur; makes Thain One\n- Zourran: city\n- Temgourt: city\n- Zaltax Logistics: company; located_in Zourran; supplies Zionlourt Bank; makes Heas Go\n- Goux Nornel: person; born_in Shertse; works_at Feaxthain Health\n- Jairbrond Systems: company; located_in Vaishur; supplies Mionniox Labs; makes Bil Core\n- Nan Lite: product\n- Zind Go: product\n- Bealbrim: city\n- Gox Bramtath: person; born_in Vuxtheas; works_at Listur Systems; mentored Sert Zulzer\n- Fex Niolzouth: person; born_in Haircain; ceo_of Dandnain Media; founded Dandnain Media; works_at Dandnain Media\n- Daith One: product\n- Hal Beandbrirt: person; born_in Vuxtheas; works_at Virtkeart Motors\n- Sert Zulzer: person; born_in Bealbrim; ceo_of Listur Systems; founded Listur Systems; works_at Listur Systems\n- Miongairt Motors: company; located_in Temgourt; makes Fean Lite\n- Haind Nalnor: person; born_in Temgourt; founded Hartsund Logistics; works_at Hartsund Logistics\n- Shourtsom: city\n- Thand Lite: product\n- Heas Go: product\n- Jaixthaind: city\n- Kondbrim Logistics: company; located_in Vuxtheas; supplies Feaxthain Health; makes Murt Go\n- Hurt X: product\n- Mionniox Labs: company; located_in Haircain; supplies Virtkeart Motors, Pouthjir Energy; makes Thoux Pro\n- Zail Shaixgeas: person; born_in Haircain; ceo_of Pouthjir Energy; works_at Pouthjir Energy\n- Jelhax: city\n- Theand Briolbrand: person; born_in Jaixthaind; ceo_of Ziongind Bank; works_at Ziongind Bank\n- Nios Go: product\n- Bil Core: product\n- Ker Pathno: person; born_in Vaishur; ceo_of Jairbrond Systems; works_at Jairbrond Systems; mentored Thind Rolben\n- Thain One: product\n- Tux Vonbrair: person; born_in Vuxtheas; founded Pouthjir Energy; works_at Pouthjir Energy\n- Zionlourt Bank: company; located_in Shertse; supplies Hartsund Logistics; makes Rais Lite\n- Koth Raxdir: person; born_in Shourtsom; founded Ziongind Bank; works_at Ziongind Bank; mentored Theand Briolbrand\n- Zort Dunzam: person; born_in Vuxtheas; works_at Listur Systems\n- Paix Baistous: person; born_in Haircain; works_at Listur Systems\n- Sainbrais: city\n- Jail Vorzal: person; born_in Haircain; works_at Pouthjir Energy; mentored Zail Shaixgeas\n- Murt Go: product\n- Hetas: city\n",
+  "text": "- Thothpund: city\n- Haircain: city\n- Vuxtheas: city\n- Feaxthain Health: company; located_in Thothpund; supplies Miongairt Motors; makes Thaix Pro\n- Vaishur: city\n- Pouthjir Energy: company; located_in Thothpund; makes Zind Go\n- Dandnain Media: company; located_in Thothpund; makes Bax Core\n- Listur Systems: company; located_in Thothpund; supplies Ziongind Bank; makes Nan Lite\n- Tox Vulrond: person; born_in Thothpund; works_at Hartsund Logistics\n- Hartsund Logistics: company; located_in Vaishur; supplies Pouthjir Energy; makes Thand Lite\n- Niort Mealtol: person; born_in Thothpund; works_at Shincix Works\n- Nith Dexdound: person; born_in Thothpund; works_at Virtkeart Motors\n- Tor Kourseart: person; born_in Thothpund; works_at Hartsund Logistics\n- Shertse: city\n- Ziongind Bank: company; located_in Thothpund; supplies Couthtiond Health, Virtkeart Motors; makes Daith One\n- Hund Housmand: person; born_in Thothpund; works_at Couthtiond Health\n- Veal Shathnert: person; born_in Thothpund; works_at Feaxthain Health; mentored Goux Nornel\n- Pun Nengou: person; born_in Thothpund; works_at Hartsund Logistics; mentored Tox Vulrond, Haind Nalnor\n- Lairt Brumjurt: person; born_in Thothpund; works_at Listur Systems; mentored Gox Bramtath\n- Ceand Bruxduth: person; born_in Thothpund; ceo_of Feaxthain Health; founded Feaxthain Health; works_at Feaxthain Health\n- Couthtiond Health: company; located_in Haircain; makes Nios Go\n- Thind Rolben: person; born_in Thothpund; founded Jairbrond Systems; works_at Jairbrond Systems\n- Bren Leartshound: person; born_in Thothpund; works_at Virtkeart Motors; mentored Hal Beandbrirt\n- Virtkeart Motors: company; located_in Haircain; supplies Sheaxkean Energy, Shoxfair Works; makes Hurt X\n- Taith Lenpu: person; born_in Thothpund; ceo_of Zaltax Logistics; founded Zaltax Logistics; works_at Zaltax Logistics\n- Thaix Pro: product\n- Shincix Works: company; located_in Vaishur; makes Thain One\n- Zourran: city\n- Bax Core: product\n- Temgourt: city\n- Zaltax Logistics: company; located_in Zourran; supplies Zionlourt Bank; makes Heas Go\n- Goux Nornel: person; born_in Shertse; works_at Feaxthain Health\n- Jairbrond Systems: company; located_in Vaishur; supplies Mionniox Labs; makes Bil Core\n- Nan Lite: product\n- Bealbrim: city\n- Zind Go: product\n- Gox Bramtath: person; born_in Vuxtheas; works_at Listur Systems; mentored Sert Zulzer\n- Daith One: product\n- Sainbrais: city\n- Hal Beandbrirt: person; born_in Vuxtheas; works_at Virtkeart Motors\n- Fex Niolzouth: person; born_in Haircain; ceo_of Dandnain Media; founded Dandnain Media; works_at Dandnain Media\n- Sert Zulzer: person; born_in Bealbrim; ceo_of Listur Systems; founded Listur Systems; works_at Listur Systems\n- Miongairt Motors: company; located_in Temgourt; makes Fean Lite\n- Haind Nalnor: person; born_in Temgourt; founded Hartsund Logistics; works_at Hartsund Logistics\n- Shourtsom: city\n- Heas Go: product\n- Jaixthaind: city\n- Kondbrim Logistics: company; located_in Vuxtheas; supplies Feaxthain Health; makes Murt Go\n- Thand Lite: product\n- Hurt X: product\n- Jelhax: city\n- Mionniox Labs: company; located_in Haircain; supplies Virtkeart Motors, Pouthjir Energy; makes Thoux Pro\n- Zail Shaixgeas: person; born_in Haircain; ceo_of Pouthjir Energy; works_at Pouthjir Energy\n- Theand Briolbrand: person; born_in Jaixthaind; ceo_of Ziongind Bank; works_at Ziongind Bank\n- Zulkund: city\n- Bil Core: product\n- Ker Pathno: person; born_in Vaishur; ceo_of Jairbrond Systems; works_at Jairbrond Systems; mentored Thind Rolben\n- Nios Go: product\n- Thain One: product\n- Tux Vonbrair: person; born_in Vuxtheas; founded Pouthjir Energy; works_at Pouthjir Energy\n- Zionlourt Bank: company; located_in Shertse; supplies Hartsund Logistics; makes Rais Lite\n- Koth Raxdir: person; born_in Shourtsom; founded Ziongind Bank; works_at Ziongind Bank; mentored Theand Briolbrand\n- Zort Dunzam: person; born_in Vuxtheas; works_at Listur Systems\n- Paix Baistous: person; born_in Haircain; works_at Listur Systems\n- Torix: city\n- Jail Vorzal: person; born_in Haircain; works_at Pouthjir Energy; mentored Zail Shaixgeas\n",
   "shown": [
    [
     0,
@@ -233,11 +245,11 @@
    ],
    [
     0,
-    89
+    112
    ],
    [
     0,
-    112
+    89
    ],
    [
     0,
@@ -265,11 +277,11 @@
    ],
    [
     0,
-    87
+    7
    ],
    [
     0,
-    7
+    87
    ],
    [
     0,
@@ -277,11 +289,11 @@
    ],
    [
     0,
-    256
+    540
    ],
    [
     0,
-    540
+    256
    ],
    [
     0,
@@ -298,10 +310,6 @@
    [
     0,
     502
-   ],
-   [
-    0,
-    189
    ],
    [
     0,
@@ -329,6 +337,10 @@
    ],
    [
     0,
+    189
+   ],
+   [
+    0,
     13
    ],
    [
@@ -349,11 +361,11 @@
    ],
    [
     0,
-    212
+    15
    ],
    [
     0,
-    15
+    212
    ],
    [
     0,
@@ -361,15 +373,19 @@
    ],
    [
     0,
-    348
-   ],
-   [
-    0,
     187
    ],
    [
     0,
+    17
+   ],
+   [
+    0,
     334
+   ],
+   [
+    0,
+    348
    ],
    [
     0,
@@ -389,10 +405,6 @@
    ],
    [
     0,
-    140
-   ],
-   [
-    0,
     170
    ],
    [
@@ -405,7 +417,15 @@
    ],
    [
     0,
+    140
+   ],
+   [
+    0,
     182
+   ],
+   [
+    0,
+    33
    ],
    [
     0,
@@ -417,15 +437,11 @@
    ],
    [
     0,
-    33
-   ],
-   [
-    0,
     335
    ],
    [
     0,
-    157
+    31
    ],
    [
     0,
@@ -434,6 +450,10 @@
    [
     0,
     466
+   ],
+   [
+    0,
+    157
    ],
    [
     0,
@@ -461,24 +481,16 @@
    ],
    [
     0,
-    17
+    35
    ],
    [
     0,
     269
-   ],
-   [
-    0,
-    186
-   ],
-   [
-    0,
-    23
    ]
   ],
   "expanded": [
-   "10:5",
-   "11:0",
+   "10:0",
+   "1:110",
    "1:242",
    "1:243",
    "1:245",
@@ -491,11 +503,809 @@
    "1:257",
    "1:262",
    "1:266",
+   "1:270",
+   "1:271",
    "1:274",
    "1:276",
    "1:277",
    "1:282",
-   "1:284",
+   "1:285",
+   "1:290",
+   "1:292",
+   "1:295",
+   "1:298",
+   "1:299",
+   "1:305",
+   "1:310",
+   "1:311",
+   "1:312",
+   "1:316",
+   "1:318",
+   "1:319",
+   "1:322",
+   "1:329",
+   "1:332",
+   "1:346",
+   "1:351",
+   "1:352",
+   "1:359",
+   "1:363",
+   "1:366",
+   "1:369",
+   "1:370",
+   "1:372",
+   "1:373",
+   "1:376",
+   "1:381",
+   "1:386",
+   "1:395",
+   "1:398",
+   "1:399",
+   "1:404",
+   "1:406",
+   "1:407",
+   "1:423",
+   "1:424",
+   "1:433",
+   "1:438",
+   "1:44",
+   "1:442",
+   "1:443",
+   "1:458",
+   "1:481",
+   "1:485",
+   "1:495",
+   "1:509",
+   "1:51",
+   "1:512",
+   "1:514",
+   "1:515",
+   "1:518",
+   "1:54",
+   "1:542",
+   "1:543",
+   "1:55",
+   "1:59",
+   "1:62",
+   "1:63",
+   "1:69",
+   "1:70",
+   "1:76",
+   "1:82",
+   "1:95",
+   "2:10",
+   "2:11",
+   "2:119",
+   "2:13",
+   "2:151",
+   "2:154",
+   "2:155",
+   "2:163",
+   "2:169",
+   "2:170",
+   "2:182",
+   "2:195",
+   "2:240",
+   "2:242",
+   "2:243",
+   "2:244",
+   "2:252",
+   "2:256",
+   "2:257",
+   "2:258",
+   "2:259",
+   "2:262",
+   "2:265",
+   "2:267",
+   "2:269",
+   "2:270",
+   "2:272",
+   "2:276",
+   "2:279",
+   "2:280",
+   "2:283",
+   "2:284",
+   "2:286",
+   "2:287",
+   "2:289",
+   "2:290",
+   "2:295",
+   "2:296",
+   "2:304",
+   "2:309",
+   "2:310",
+   "2:317",
+   "2:334",
+   "2:355",
+   "2:356",
+   "2:359",
+   "2:390",
+   "2:405",
+   "2:419",
+   "2:425",
+   "2:43",
+   "2:438",
+   "2:444",
+   "2:466",
+   "2:55",
+   "2:557",
+   "2:63",
+   "2:78",
+   "2:84",
+   "2:9",
+   "2:95",
+   "2:98",
+   "3:0",
+   "3:101",
+   "3:103",
+   "3:104",
+   "3:105",
+   "3:107",
+   "3:108",
+   "3:109",
+   "3:110",
+   "3:111",
+   "3:112",
+   "3:114",
+   "3:115",
+   "3:117",
+   "3:123",
+   "3:124",
+   "3:126",
+   "3:128",
+   "3:13",
+   "3:131",
+   "3:132",
+   "3:135",
+   "3:136",
+   "3:137",
+   "3:138",
+   "3:143",
+   "3:155",
+   "3:163",
+   "3:178",
+   "3:184",
+   "3:195",
+   "3:219",
+   "3:240",
+   "3:248",
+   "3:252",
+   "3:255",
+   "3:256",
+   "3:259",
+   "3:262",
+   "3:266",
+   "3:269",
+   "3:272",
+   "3:278",
+   "3:279",
+   "3:280",
+   "3:287",
+   "3:29",
+   "3:295",
+   "3:4",
+   "3:40",
+   "3:41",
+   "3:42",
+   "3:43",
+   "3:44",
+   "3:45",
+   "3:48",
+   "3:49",
+   "3:53",
+   "3:56",
+   "3:57",
+   "3:58",
+   "3:60",
+   "3:61",
+   "3:63",
+   "3:64",
+   "3:65",
+   "3:66",
+   "3:72",
+   "3:73",
+   "3:77",
+   "3:81",
+   "3:85",
+   "3:89",
+   "3:9",
+   "3:98",
+   "4:0",
+   "4:104",
+   "4:143",
+   "4:178",
+   "4:23",
+   "4:242",
+   "4:248",
+   "4:251",
+   "4:252",
+   "4:253",
+   "4:268",
+   "4:27",
+   "4:271",
+   "4:280",
+   "4:283",
+   "4:42",
+   "4:43",
+   "4:44",
+   "4:66",
+   "4:7",
+   "4:77",
+   "4:96",
+   "4:98",
+   "5:0",
+   "5:143",
+   "5:242",
+   "5:247",
+   "5:252",
+   "5:27",
+   "5:42",
+   "5:56",
+   "5:57",
+   "6:0",
+   "6:244",
+   "6:42",
+   "7:0",
+   "7:40",
+   "7:48",
+   "8:40",
+   "9:29"
+  ],
+  "pages": [
+   0
+  ]
+ },
+ {
+  "query": [
+   482,
+   346
+  ],
+  "budget": 64,
+  "tokens": 64,
+  "text": "- Sound Vioscuth: person; born_in Liothsaim; works_at Fener Logistics; mentored Tind Routhshux\n- Giox Nunnund: person; born_in Volbairt; ceo_of Sourtler Health; works_at Sourtler Health\n- Liothsaim: city\n- Volbairt: city\n- Jalshend: city\n- Manpoul: city\n",
+  "shown": [
+   [
+    0,
+    482
+   ],
+   [
+    0,
+    346
+   ],
+   [
+    0,
+    28
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    8
+   ]
+  ],
+  "expanded": [
+   "10:0",
+   "1:292",
+   "1:346",
+   "1:51",
+   "2:269",
+   "2:280",
+   "3:240",
+   "3:269",
+   "3:280",
+   "3:43",
+   "4:242",
+   "4:252",
+   "4:268",
+   "4:280",
+   "4:43",
+   "4:7",
+   "5:0",
+   "5:242",
+   "5:252",
+   "5:27",
+   "5:42",
+   "6:0",
+   "6:244",
+   "6:42",
+   "7:0",
+   "7:40",
+   "8:40",
+   "9:29"
+  ],
+  "pages": [
+   5,
+   7
+  ]
+ },
+ {
+  "query": [
+   482,
+   346
+  ],
+  "budget": 256,
+  "tokens": 254,
+  "text": "- Sound Vioscuth: person; born_in Liothsaim; works_at Fener Logistics; mentored Tind Routhshux\n- Giox Nunnund: person; born_in Volbairt; ceo_of Sourtler Health; works_at Sourtler Health\n- Liothsaim: city\n- Volbairt: city\n- Sourtler Health: company; located_in Brandlio; makes Gaim Max\n- Brandlio: city\n- Haircain: city\n- Jalshend: city\n- Fener Logistics: company; located_in Voport; supplies Hourtbam Foods; makes Kios Lite\n- Tind Routhshux: person; born_in Haircain; works_at Kertzeart Motors\n- Voport: city\n- Thuth Livur: person; born_in Brandlio; founded Sourtler Health; works_at Sourtler Health; mentored Giox Nunnund, Vir Lurtur\n- Gaim Max: product\n- Vir Lurtur: person; born_in Jalshend; works_at Sourtler Health\n- Kios Lite: product\n- Manpoul: city\n- Curtkor: city\n- Rumhiond: city\n- Hirt Cefoum: person; born_in Volbairt; works_at Sourtler Health\n- Rirdort: city\n- Kertzeart Motors: company; located_in Rirdort; supplies Jiomhon Systems, Cairlend Logistics; makes Thir Pro\n- Vithmum: city\n- Bealbrim: city\n",
+  "shown": [
+   [
+    0,
+    482
+   ],
+   [
+    0,
+    346
+   ],
+   [
+    0,
+    28
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    74
+   ],
+   [
+    0,
+    32
+   ],
+   [
+    0,
+    26
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    51
+   ],
+   [
+    0,
+    594
+   ],
+   [
+    0,
+    34
+   ],
+   [
+    0,
+    260
+   ],
+   [
+    0,
+    174
+   ],
+   [
+    0,
+    373
+   ],
+   [
+    0,
+    151
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    547
+   ],
+   [
+    0,
+    18
+   ],
+   [
+    0,
+    68
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    15
+   ]
+  ],
+  "expanded": [
+   "10:0",
+   "1:273",
+   "1:292",
+   "1:332",
+   "1:338",
+   "1:344",
+   "1:346",
+   "1:370",
+   "1:372",
+   "1:373",
+   "1:381",
+   "1:44",
+   "1:495",
+   "1:51",
+   "2:151",
+   "2:243",
+   "2:269",
+   "2:276",
+   "2:279",
+   "2:280",
+   "2:289",
+   "2:295",
+   "2:321",
+   "2:43",
+   "2:438",
+   "3:111",
+   "3:13",
+   "3:135",
+   "3:136",
+   "3:240",
+   "3:269",
+   "3:279",
+   "3:280",
+   "3:287",
+   "3:295",
+   "3:4",
+   "3:43",
+   "3:44",
+   "3:45",
+   "3:53",
+   "3:63",
+   "3:65",
+   "3:73",
+   "3:81",
+   "3:93",
+   "4:0",
+   "4:143",
+   "4:242",
+   "4:248",
+   "4:252",
+   "4:268",
+   "4:280",
+   "4:283",
+   "4:42",
+   "4:43",
+   "4:44",
+   "4:7",
+   "4:77",
+   "4:96",
+   "5:0",
+   "5:143",
+   "5:242",
+   "5:247",
+   "5:252",
+   "5:27",
+   "5:42",
+   "5:56",
+   "5:57",
+   "6:0",
+   "6:244",
+   "6:42",
+   "7:0",
+   "7:40",
+   "7:48",
+   "8:40",
+   "9:29"
+  ],
+  "pages": [
+   5,
+   7
+  ]
+ },
+ {
+  "query": [
+   482,
+   346
+  ],
+  "budget": 1024,
+  "tokens": 1024,
+  "text": "- Sound Vioscuth: person; born_in Liothsaim; works_at Fener Logistics; mentored Tind Routhshux\n- Giox Nunnund: person; born_in Volbairt; ceo_of Sourtler Health; works_at Sourtler Health\n- Liothsaim: city\n- Volbairt: city\n- Sourtler Health: company; located_in Brandlio; makes Gaim Max\n- Brandlio: city\n- Haircain: city\n- Jalshend: city\n- Fener Logistics: company; located_in Voport; supplies Hourtbam Foods; makes Kios Lite\n- Tind Routhshux: person; born_in Haircain; works_at Kertzeart Motors\n- Voport: city\n- Thuth Livur: person; born_in Brandlio; founded Sourtler Health; works_at Sourtler Health; mentored Giox Nunnund, Vir Lurtur\n- Gaim Max: product\n- Vir Lurtur: person; born_in Jalshend; works_at Sourtler Health\n- Manpoul: city\n- Kios Lite: product\n- Rirdort: city\n- Curtkor: city\n- Rumhiond: city\n- Hirt Cefoum: person; born_in Volbairt; works_at Sourtler Health\n- Kertzeart Motors: company; located_in Rirdort; supplies Jiomhon Systems, Cairlend Logistics; makes Thir Pro\n- Niotun: city\n- Jelhax: city\n- Meskol Labs: company; located_in Volbairt; makes Thiox Core\n- Ceas Kaixbus: person; born_in Volbairt; works_at Sourtler Health\n- Vean Comkear: person; born_in Rumhiond; ceo_of Fener Logistics; founded Fener Logistics; works_at Fener Logistics\n- Brind Furtgoum: person; born_in Volbairt; works_at Sourtler Health\n- Brortbroth: city\n- Sur Zealdus: person; born_in Jalshend; works_at Sourtler Health; mentored Hirt Cefoum\n- Vithmum: city\n- Near Diomshath: person; born_in Jalshend; works_at Sourtler Health\n- Thonges Works: company; located_in Liothsaim; supplies Buxten Bank; makes Find Core\n- Brart Giorshouth: person; born_in Curtkor; works_at Sourtler Health\n- Vair Jairtba: person; born_in Voport; works_at Fener Logistics; mentored Vean Comkear\n- Kamzeart: city\n- Sheartli Media: company; located_in Niotun; supplies Fener Logistics; makes Shen One\n- Nemnais Foods: company; located_in Volbairt; makes Fior Pro\n- Pidous Bank: company; located_in Volbairt; makes Veath Go\n- Vound Vouxfex: person; born_in Jelhax; works_at Fener Logistics\n- Shel Thairbea: person; born_in Liothsaim; works_at Thonges Works\n- Hourtbam Foods: company; located_in Vithmum; supplies Thurtji Works, Brondzairt Systems; makes Gun Max\n- Pou Deandhir: person; born_in Liothsaim; works_at Kertzeart Motors\n- Theamzind Systems: company; located_in Brandlio; supplies Meathbrar Motors; makes Then Pro\n- Shenteart Bank: company; located_in Manpoul; makes Bror Pro\n- Poumthound Media: company; located_in Liothsaim; supplies Cionsand Logistics, Cairlend Logistics; makes Kix Pro\n- Cairlend Logistics: company; located_in Liothsaim; supplies Poumthound Media, Cionsand Logistics; acquired Buxten Bank; makes Pas X\n- Hios Hoummor: person; born_in Liothsaim; works_at Nouxram Foods\n- Berthun Media: company; located_in Brandlio; supplies Shiomceax Logistics; makes Vand Lite\n- Danzoun Bank: company; located_in Brortbroth; makes Dour Air\n- Cionsand Logistics: company; located_in Kamzeart; supplies Kertzeart Motors, Shenteart Bank; makes Bel One\n- Thir Pro: product\n- Vuxtheas: city\n- Fus Juthtol: person; born_in Liothsaim; ceo_of Thonges Works; founded Thonges Works; works_at Thonges Works; mentored Jaix Pecous\n- Shoxtail Motors: company; located_in Liothsaim; supplies Buxten Bank, Cionsand Logistics; makes Braim Max\n- Bealbrim: city\n- Newcomer 12-1: person; born_in Volbairt; works_at Kuxme Bank\n- Lair Pindfi: person; born_in Volbairt; ceo_of Theamzind Systems; works_at Theamzind Systems\n- Tail Laindgoun: person; born_in Liothsaim; ceo_of Danzoun Bank; works_at Danzoun Bank\n- Vond Miortshix: person; born_in Volbairt; works_at Roupith Motors\n- Shikirt: city\n- Ges Bralshor: person; born_in Volbairt; ceo_of Berthun Media; works_at Berthun Media\n- Broum Lounlior: person; born_in Liothsaim; founded Shenteart Bank; works_at Shenteart Bank\n- Nouxram Foods: company; located_in Manpoul; makes Sheas Air\n- Neand Giolrior: person; born_in Volbairt; works_at Jondos Foods; ceo_of Sionbon Health\n- Vouth Thanzil: person; born_in Liothsaim; ceo_of Cionsand Logistics; works_at Cionsand Logistics\n- Torix: city\n",
+  "shown": [
+   [
+    0,
+    482
+   ],
+   [
+    0,
+    346
+   ],
+   [
+    0,
+    28
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    74
+   ],
+   [
+    0,
+    32
+   ],
+   [
+    0,
+    26
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    51
+   ],
+   [
+    0,
+    594
+   ],
+   [
+    0,
+    34
+   ],
+   [
+    0,
+    260
+   ],
+   [
+    0,
+    174
+   ],
+   [
+    0,
+    373
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    0,
+    151
+   ],
+   [
+    0,
+    18
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    547
+   ],
+   [
+    0,
+    68
+   ],
+   [
+    0,
+    24
+   ],
+   [
+    0,
+    33
+   ],
+   [
+    0,
+    93
+   ],
+   [
+    0,
+    381
+   ],
+   [
+    0,
+    534
+   ],
+   [
+    0,
+    597
+   ],
+   [
+    0,
+    22
+   ],
+   [
+    0,
+    456
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    394
+   ],
+   [
+    0,
+    111
+   ],
+   [
+    0,
+    452
+   ],
+   [
+    0,
+    378
+   ],
+   [
+    0,
+    38
+   ],
+   [
+    0,
+    71
+   ],
+   [
+    0,
+    53
+   ],
+   [
+    0,
+    121
+   ],
+   [
+    0,
+    389
+   ],
+   [
+    0,
+    454
+   ],
+   [
+    0,
+    65
+   ],
+   [
+    0,
+    552
+   ],
+   [
+    0,
+    92
+   ],
+   [
+    0,
+    76
+   ],
+   [
+    0,
+    45
+   ],
+   [
+    0,
+    136
+   ],
+   [
+    0,
+    521
+   ],
+   [
+    0,
+    132
+   ],
+   [
+    0,
+    80
+   ],
+   [
+    0,
+    81
+   ],
+   [
+    0,
+    168
+   ],
+   [
+    0,
+    16
+   ],
+   [
+    0,
+    268
+   ],
+   [
+    0,
+    135
+   ],
+   [
+    0,
+    15
+   ],
+   [
+    0,
+    606
+   ],
+   [
+    0,
+    537
+   ],
+   [
+    0,
+    500
+   ],
+   [
+    0,
+    438
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    430
+   ],
+   [
+    0,
+    349
+   ],
+   [
+    0,
+    75
+   ],
+   [
+    0,
+    496
+   ],
+   [
+    0,
+    495
+   ],
+   [
+    0,
+    35
+   ]
+  ],
+  "expanded": [
+   "10:0",
+   "1:110",
+   "1:242",
+   "1:243",
+   "1:245",
+   "1:246",
+   "1:247",
+   "1:248",
+   "1:249",
+   "1:252",
+   "1:257",
+   "1:262",
+   "1:266",
+   "1:270",
+   "1:271",
+   "1:273",
+   "1:274",
+   "1:276",
+   "1:277",
+   "1:280",
+   "1:282",
+   "1:285",
    "1:290",
    "1:292",
    "1:295",
@@ -512,1010 +1322,236 @@
    "1:329",
    "1:332",
    "1:338",
+   "1:344",
    "1:346",
+   "1:351",
    "1:352",
-   "1:356",
-   "1:359",
-   "1:362",
    "1:363",
    "1:366",
    "1:369",
    "1:370",
-   "1:371",
    "1:372",
+   "1:373",
    "1:376",
+   "1:381",
    "1:386",
-   "1:388",
    "1:395",
    "1:398",
    "1:399",
    "1:404",
    "1:406",
+   "1:407",
+   "1:423",
    "1:424",
    "1:433",
+   "1:438",
+   "1:44",
+   "1:442",
    "1:443",
    "1:458",
-   "1:481",
    "1:485",
    "1:495",
    "1:509",
+   "1:51",
+   "1:512",
    "1:514",
    "1:515",
+   "1:518",
    "1:54",
    "1:542",
    "1:543",
    "1:55",
-   "1:577",
+   "1:59",
+   "1:62",
+   "1:63",
+   "1:69",
    "1:70",
+   "1:76",
    "1:82",
-   "1:89",
    "1:95",
-   "1:98",
    "2:10",
-   "2:124",
+   "2:11",
+   "2:119",
    "2:13",
-   "2:154",
-   "2:155",
-   "2:170",
+   "2:144",
+   "2:151",
+   "2:163",
+   "2:169",
    "2:182",
-   "2:195",
-   "2:198",
+   "2:210",
    "2:240",
    "2:242",
+   "2:243",
    "2:244",
    "2:252",
    "2:256",
    "2:257",
    "2:258",
+   "2:259",
    "2:262",
    "2:265",
    "2:267",
    "2:269",
+   "2:270",
    "2:272",
-   "2:273",
    "2:276",
+   "2:279",
    "2:280",
-   "2:282",
    "2:283",
    "2:284",
+   "2:286",
    "2:287",
    "2:289",
+   "2:290",
    "2:295",
    "2:296",
    "2:304",
    "2:309",
    "2:310",
-   "2:312",
-   "2:323",
-   "2:332",
+   "2:317",
+   "2:321",
    "2:334",
-   "2:358",
+   "2:355",
+   "2:356",
    "2:359",
-   "2:366",
-   "2:375",
-   "2:387",
-   "2:395",
+   "2:390",
    "2:405",
    "2:419",
-   "2:428",
-   "2:443",
+   "2:43",
+   "2:435",
+   "2:438",
+   "2:444",
+   "2:46",
    "2:466",
-   "2:478",
-   "2:512",
    "2:55",
-   "2:72",
+   "2:557",
+   "2:559",
+   "2:63",
+   "2:78",
+   "2:84",
    "2:9",
    "2:95",
    "2:98",
    "3:0",
    "3:101",
-   "3:106",
+   "3:104",
+   "3:105",
    "3:107",
-   "3:109",
-   "3:111",
-   "3:114",
-   "3:115",
-   "3:116",
-   "3:117",
-   "3:119",
-   "3:12",
-   "3:123",
-   "3:126",
-   "3:128",
-   "3:129",
-   "3:131",
-   "3:132",
-   "3:155",
-   "3:172",
-   "3:195",
-   "3:198",
-   "3:242",
-   "3:244",
-   "3:248",
-   "3:252",
-   "3:255",
-   "3:256",
-   "3:262",
-   "3:276",
-   "3:280",
-   "3:283",
-   "3:284",
-   "3:285",
-   "3:287",
-   "3:289",
-   "3:298",
-   "3:310",
-   "3:341",
-   "3:35",
-   "3:355",
-   "3:4",
-   "3:40",
-   "3:41",
-   "3:42",
-   "3:43",
-   "3:44",
-   "3:45",
-   "3:47",
-   "3:48",
-   "3:49",
-   "3:50",
-   "3:51",
-   "3:510",
-   "3:57",
-   "3:58",
-   "3:59",
-   "3:6",
-   "3:60",
-   "3:61",
-   "3:63",
-   "3:64",
-   "3:65",
-   "3:67",
-   "3:68",
-   "3:69",
-   "3:7",
-   "3:70",
-   "3:72",
-   "3:73",
-   "3:75",
-   "3:76",
-   "3:77",
-   "3:79",
-   "3:84",
-   "3:86",
-   "3:88",
-   "3:9",
-   "3:91",
-   "3:94",
-   "4:0",
-   "4:101",
-   "4:187",
-   "4:242",
-   "4:244",
-   "4:248",
-   "4:262",
-   "4:27",
-   "4:35",
-   "4:377",
-   "4:4",
-   "4:40",
-   "4:438",
-   "4:47",
-   "4:5",
-   "4:50",
-   "4:60",
-   "4:63",
-   "4:75",
-   "4:9",
-   "4:91",
-   "5:0",
-   "5:17",
-   "5:172",
-   "5:240",
-   "5:244",
-   "5:245",
-   "5:252",
-   "5:259",
-   "5:266",
-   "5:272",
-   "5:35",
-   "5:43",
-   "5:44",
-   "5:50",
-   "5:51",
-   "5:59",
-   "5:63",
-   "5:9",
-   "5:91",
-   "6:0",
-   "6:241",
-   "6:245",
-   "6:35",
-   "6:64",
-   "6:9",
-   "7:35",
-   "7:9",
-   "8:0",
-   "8:35",
-   "9:35"
-  ],
-  "pages": [
-   0
-  ]
- },
- {
-  "query": [
-   482,
-   346
-  ],
-  "budget": 64,
-  "tokens": 64,
-  "text": "- Sound Vioscuth: person; born_in Liothsaim; works_at Kertzeart Motors; mentored Tind Routhshux\n- Giox Nunnund: person; born_in Volbairt; ceo_of Sourtler Health; works_at Sourtler Health\n- Liothsaim: city\n- Volbairt: city\n- Brandlio: city\n- Jalshend: city\n",
-  "shown": [
-   [
-    0,
-    482
-   ],
-   [
-    0,
-    346
-   ],
-   [
-    0,
-    28
-   ],
-   [
-    0,
-    12
-   ],
-   [
-    0,
-    32
-   ],
-   [
-    0,
-    2
-   ]
-  ],
-  "expanded": [
-   "10:5",
-   "11:0",
-   "1:346",
-   "2:280",
-   "2:282",
-   "3:12",
-   "3:262",
-   "3:280",
-   "3:68",
-   "3:74",
-   "4:0",
-   "4:244",
-   "4:262",
-   "4:9",
-   "5:0",
-   "5:17",
-   "5:244",
-   "5:63",
-   "5:9",
-   "6:0",
-   "6:35",
-   "6:64",
-   "6:9",
-   "7:35",
-   "7:9",
-   "8:0",
-   "8:35",
-   "9:35"
-  ],
-  "pages": [
-   5,
-   7
-  ]
- },
- {
-  "query": [
-   482,
-   346
-  ],
-  "budget": 256,
-  "tokens": 254,
-  "text": "- Sound Vioscuth: person; born_in Liothsaim; works_at Kertzeart Motors; mentored Tind Routhshux\n- Giox Nunnund: person; born_in Volbairt; ceo_of Sourtler Health; works_at Sourtler Health\n- Liothsaim: city\n- Volbairt: city\n- Sourtler Health: company; located_in Brandlio; makes Gaim Max\n- Brandlio: city\n- Haircain: city\n- Jalshend: city\n- Tind Routhshux: person; born_in Haircain; works_at Kertzeart Motors\n- Kertzeart Motors: company; located_in Rirdort; supplies Jiomhon Systems, Cairlend Logistics; makes Thir Pro\n- Rirdort: city\n- Manpoul: city\n- Thuth Livur: person; born_in Brandlio; founded Sourtler Health; works_at Sourtler Health; mentored Giox Nunnund, Vir Lurtur\n- Gaim Max: product\n- Vir Lurtur: person; born_in Jalshend; works_at Sourtler Health\n- Thir Pro: product\n- Hirt Cefoum: person; born_in Volbairt; works_at Sourtler Health\n- Kamzeart: city\n- Ceas Kaixbus: person; born_in Volbairt; works_at Sourtler Health\n- Brind Furtgoum: person; born_in Volbairt; works_at Sourtler Health\n- Momhom: city\n",
-  "shown": [
-   [
-    0,
-    482
-   ],
-   [
-    0,
-    346
-   ],
-   [
-    0,
-    28
-   ],
-   [
-    0,
-    12
-   ],
-   [
-    0,
-    74
-   ],
-   [
-    0,
-    32
-   ],
-   [
-    0,
-    26
-   ],
-   [
-    0,
-    2
-   ],
-   [
-    0,
-    594
-   ],
-   [
-    0,
-    68
-   ],
-   [
-    0,
-    18
-   ],
-   [
-    0,
-    8
-   ],
-   [
-    0,
-    260
-   ],
-   [
-    0,
-    174
-   ],
-   [
-    0,
-    373
-   ],
-   [
-    0,
-    168
-   ],
-   [
-    0,
-    547
-   ],
-   [
-    0,
-    38
-   ],
-   [
-    0,
-    381
-   ],
-   [
-    0,
-    597
-   ],
-   [
-    0,
-    19
-   ]
-  ],
-  "expanded": [
-   "10:5",
-   "11:0",
-   "1:273",
-   "1:277",
-   "1:280",
-   "1:299",
-   "1:338",
-   "1:344",
-   "1:346",
-   "1:363",
-   "1:370",
-   "1:372",
-   "1:373",
-   "1:381",
-   "1:458",
-   "1:495",
-   "2:121",
-   "2:273",
-   "2:280",
-   "2:282",
-   "2:289",
-   "2:296",
-   "2:321",
-   "2:323",
-   "2:344",
-   "2:428",
-   "3:111",
-   "3:12",
-   "3:132",
-   "3:262",
-   "3:280",
-   "3:285",
-   "3:289",
-   "3:4",
-   "3:43",
-   "3:45",
-   "3:53",
-   "3:63",
-   "3:68",
-   "3:72",
-   "3:73",
-   "3:74",
-   "3:76",
-   "3:9",
-   "3:92",
-   "3:93",
-   "4:0",
-   "4:242",
-   "4:244",
-   "4:262",
-   "4:35",
-   "4:4",
-   "4:47",
-   "4:63",
-   "4:75",
-   "4:9",
-   "5:0",
-   "5:17",
-   "5:240",
-   "5:244",
-   "5:252",
-   "5:272",
-   "5:35",
-   "5:43",
-   "5:63",
-   "5:9",
-   "6:0",
-   "6:245",
-   "6:35",
-   "6:64",
-   "6:9",
-   "7:35",
-   "7:9",
-   "8:0",
-   "8:35",
-   "9:35"
-  ],
-  "pages": [
-   5,
-   7
-  ]
- },
- {
-  "query": [
-   482,
-   346
-  ],
-  "budget": 1024,
-  "tokens": 1024,
-  "text": "- Sound Vioscuth: person; born_in Liothsaim; works_at Kertzeart Motors; mentored Tind Routhshux\n- Giox Nunnund: person; born_in Volbairt; ceo_of Sourtler Health; works_at Sourtler Health\n- Liothsaim: city\n- Volbairt: city\n- Sourtler Health: company; located_in Brandlio; makes Gaim Max\n- Brandlio: city\n- Haircain: city\n- Jalshend: city\n- Tind Routhshux: person; born_in Haircain; works_at Kertzeart Motors\n- Kertzeart Motors: company; located_in Rirdort; supplies Jiomhon Systems, Cairlend Logistics; makes Thir Pro\n- Manpoul: city\n- Rirdort: city\n- Thuth Livur: person; born_in Brandlio; founded Sourtler Health; works_at Sourtler Health; mentored Giox Nunnund, Vir Lurtur\n- Gaim Max: product\n- Vir Lurtur: person; born_in Jalshend; works_at Sourtler Health\n- Kamzeart: city\n- Thir Pro: product\n- Hirt Cefoum: person; born_in Volbairt; works_at Sourtler Health\n- Meskol Labs: company; located_in Volbairt; makes Thiox Core\n- Ceas Kaixbus: person; born_in Volbairt; works_at Sourtler Health\n- Brind Furtgoum: person; born_in Volbairt; works_at Sourtler Health\n- Brortbroth: city\n- Sur Zealdus: person; born_in Jalshend; works_at Sourtler Health; mentored Hirt Cefoum\n- Near Diomshath: person; born_in Jalshend; works_at Sourtler Health\n- Thonges Works: company; located_in Liothsaim; supplies Buxten Bank; makes Find Core\n- Fand Cemfaim: person; born_in Manpoul; founded Kertzeart Motors; works_at Kertzeart Motors\n- Pou Deandhir: person; born_in Liothsaim; works_at Kertzeart Motors\n- Cionsand Logistics: company; located_in Kamzeart; supplies Kertzeart Motors, Shenteart Bank; makes Bel One\n- Thiom Dioxreath: person; born_in Rirdort; ceo_of Kertzeart Motors; works_at Kertzeart Motors; mentored Dourt Lemrond, Fand Cemfaim\n- Dourt Lemrond: person; born_in Manpoul; works_at Kertzeart Motors\n- Cairlend Logistics: company; located_in Liothsaim; supplies Poumthound Media, Cionsand Logistics; acquired Buxten Bank; makes Pas X\n- Nemnais Foods: company; located_in Volbairt; makes Fior Pro\n- Pidous Bank: company; located_in Volbairt; makes Veath Go\n- Shel Thairbea: person; born_in Liothsaim; works_at Thonges Works\n- Shenteart Bank: company; located_in Manpoul; makes Bror Pro\n- Poumthound Media: company; located_in Liothsaim; supplies Cionsand Logistics, Cairlend Logistics; makes Kix Pro\n- Tairt Kioxgind: person; born_in Manpoul; works_at Kertzeart Motors\n- Theas Zisfel: person; born_in Kamzeart; works_at Kertzeart Motors\n- Theamzind Systems: company; located_in Brandlio; supplies Meathbrar Motors; makes Then Pro\n- Shoxtail Motors: company; located_in Liothsaim; supplies Buxten Bank, Cionsand Logistics; makes Braim Max\n- Berthun Media: company; located_in Brandlio; supplies Shiomceax Logistics; makes Vand Lite\n- Jiomhon Systems: company; located_in Vithmum; supplies Hartsund Logistics, Sheartli Media; makes Zear Max\n- Danzoun Bank: company; located_in Brortbroth; makes Dour Air\n- Hios Hoummor: person; born_in Liothsaim; works_at Nouxram Foods\n- Nouxram Foods: company; located_in Manpoul; makes Sheas Air\n- Fus Juthtol: person; born_in Liothsaim; ceo_of Thonges Works; founded Thonges Works; works_at Thonges Works; mentored Jaix Pecous\n- Lair Pindfi: person; born_in Volbairt; ceo_of Theamzind Systems; works_at Theamzind Systems\n- Vond Miortshix: person; born_in Volbairt; works_at Roupith Motors\n- Vouth Thanzil: person; born_in Liothsaim; ceo_of Cionsand Logistics; works_at Cionsand Logistics\n- Pas X: product\n- Tail Laindgoun: person; born_in Liothsaim; ceo_of Danzoun Bank; works_at Danzoun Bank\n- Vithmum: city\n- Ges Bralshor: person; born_in Volbairt; ceo_of Berthun Media; works_at Berthun Media\n- Niotun: city\n- Shikirt: city\n- Neand Giolrior: person; born_in Volbairt; ceo_of Sionbon Health; works_at Sionbon Health\n- Vuxtheas: city\n- Jaix Pecous: person; born_in Rirdort; works_at Thonges Works; mentored Shel Thairbea\n- Broum Lounlior: person; born_in Liothsaim; founded Shenteart Bank; works_at Shenteart Bank\n- Bealbrim: city\n- Gir Ziorkouth: person; born_in Volbairt; ceo_of Meskol Labs; works_at Meskol Labs; mentored Pom Jeatear, Zon Brainshai\n- Torix: city\n",
-  "shown": [
-   [
-    0,
-    482
-   ],
-   [
-    0,
-    346
-   ],
-   [
-    0,
-    28
-   ],
-   [
-    0,
-    12
-   ],
-   [
-    0,
-    74
-   ],
-   [
-    0,
-    32
-   ],
-   [
-    0,
-    26
-   ],
-   [
-    0,
-    2
-   ],
-   [
-    0,
-    594
-   ],
-   [
-    0,
-    68
-   ],
-   [
-    0,
-    8
-   ],
-   [
-    0,
-    18
-   ],
-   [
-    0,
-    260
-   ],
-   [
-    0,
-    174
-   ],
-   [
-    0,
-    373
-   ],
-   [
-    0,
-    38
-   ],
-   [
-    0,
-    168
-   ],
-   [
-    0,
-    547
-   ],
-   [
-    0,
-    93
-   ],
-   [
-    0,
-    381
-   ],
-   [
-    0,
-    597
-   ],
-   [
-    0,
-    22
-   ],
-   [
-    0,
-    456
-   ],
-   [
-    0,
-    394
-   ],
-   [
-    0,
-    111
-   ],
-   [
-    0,
-    458
-   ],
-   [
-    0,
-    552
-   ],
-   [
-    0,
-    81
-   ],
-   [
-    0,
-    323
-   ],
-   [
-    0,
-    370
-   ],
-   [
-    0,
-    136
-   ],
-   [
-    0,
-    53
-   ],
-   [
-    0,
-    121
-   ],
-   [
-    0,
-    454
-   ],
-   [
-    0,
-    76
-   ],
-   [
-    0,
-    45
-   ],
-   [
-    0,
-    499
-   ],
-   [
-    0,
-    511
-   ],
-   [
-    0,
-    92
-   ],
-   [
-    0,
-    135
-   ],
-   [
-    0,
-    132
-   ],
-   [
-    0,
-    43
-   ],
-   [
-    0,
-    80
-   ],
-   [
-    0,
-    521
-   ],
-   [
-    0,
-    75
-   ],
-   [
-    0,
-    268
-   ],
-   [
-    0,
-    537
-   ],
-   [
-    0,
-    438
-   ],
-   [
-    0,
-    495
-   ],
-   [
-    0,
-    236
-   ],
-   [
-    0,
-    500
-   ],
-   [
-    0,
-    4
-   ],
-   [
-    0,
-    430
-   ],
-   [
-    0,
-    24
-   ],
-   [
-    0,
-    1
-   ],
-   [
-    0,
-    496
-   ],
-   [
-    0,
-    16
-   ],
-   [
-    0,
-    289
-   ],
-   [
-    0,
-    349
-   ],
-   [
-    0,
-    15
-   ],
-   [
-    0,
-    331
-   ],
-   [
-    0,
-    35
-   ]
-  ],
-  "expanded": [
-   "10:5",
-   "11:0",
-   "1:242",
-   "1:243",
-   "1:245",
-   "1:246",
-   "1:247",
-   "1:248",
-   "1:249",
-   "1:262",
-   "1:266",
-   "1:270",
-   "1:273",
-   "1:274",
-   "1:276",
-   "1:277",
-   "1:280",
-   "1:282",
-   "1:284",
-   "1:285",
-   "1:290",
-   "1:292",
-   "1:295",
-   "1:298",
-   "1:299",
-   "1:310",
-   "1:311",
-   "1:318",
-   "1:319",
-   "1:338",
-   "1:344",
-   "1:346",
-   "1:352",
-   "1:356",
-   "1:361",
-   "1:362",
-   "1:363",
-   "1:366",
-   "1:370",
-   "1:371",
-   "1:372",
-   "1:373",
-   "1:376",
-   "1:381",
-   "1:386",
-   "1:388",
-   "1:395",
-   "1:398",
-   "1:399",
-   "1:404",
-   "1:406",
-   "1:424",
-   "1:433",
-   "1:437",
-   "1:443",
-   "1:448",
-   "1:458",
-   "1:481",
-   "1:485",
-   "1:495",
-   "1:509",
-   "1:514",
-   "1:515",
-   "1:54",
-   "1:542",
-   "1:543",
-   "1:55",
-   "1:577",
-   "1:70",
-   "1:82",
-   "1:89",
-   "1:95",
-   "1:98",
-   "2:10",
-   "2:121",
-   "2:124",
-   "2:13",
-   "2:182",
-   "2:198",
-   "2:240",
-   "2:242",
-   "2:244",
-   "2:252",
-   "2:256",
-   "2:257",
-   "2:258",
-   "2:262",
-   "2:265",
-   "2:267",
-   "2:269",
-   "2:273",
-   "2:276",
-   "2:280",
-   "2:282",
-   "2:283",
-   "2:284",
-   "2:287",
-   "2:289",
-   "2:295",
-   "2:296",
-   "2:304",
-   "2:309",
-   "2:310",
-   "2:312",
-   "2:321",
-   "2:323",
-   "2:332",
-   "2:334",
-   "2:344",
-   "2:359",
-   "2:366",
-   "2:387",
-   "2:395",
-   "2:405",
-   "2:419",
-   "2:428",
-   "2:435",
-   "2:443",
-   "2:466",
-   "2:478",
-   "2:512",
-   "2:55",
-   "2:72",
-   "2:9",
-   "2:95",
-   "2:98",
-   "3:0",
-   "3:106",
-   "3:107",
+   "3:108",
    "3:109",
    "3:110",
    "3:111",
+   "3:112",
    "3:114",
    "3:115",
-   "3:116",
    "3:117",
-   "3:118",
-   "3:119",
-   "3:12",
+   "3:121",
    "3:123",
+   "3:124",
    "3:126",
    "3:128",
-   "3:129",
+   "3:13",
    "3:131",
    "3:132",
+   "3:135",
+   "3:136",
    "3:137",
-   "3:172",
-   "3:198",
-   "3:242",
-   "3:244",
+   "3:138",
+   "3:143",
+   "3:163",
+   "3:184",
+   "3:195",
+   "3:219",
+   "3:240",
    "3:248",
    "3:252",
    "3:255",
    "3:256",
    "3:259",
    "3:262",
-   "3:276",
+   "3:266",
+   "3:269",
+   "3:272",
+   "3:278",
+   "3:279",
    "3:280",
-   "3:283",
-   "3:284",
-   "3:285",
    "3:287",
-   "3:288",
-   "3:289",
-   "3:298",
-   "3:310",
-   "3:341",
-   "3:35",
-   "3:355",
+   "3:29",
+   "3:295",
    "3:4",
    "3:40",
    "3:41",
    "3:42",
    "3:43",
+   "3:439",
    "3:44",
    "3:45",
-   "3:47",
    "3:48",
    "3:49",
    "3:50",
-   "3:51",
-   "3:510",
-   "3:52",
    "3:53",
+   "3:531",
    "3:56",
    "3:57",
    "3:58",
-   "3:59",
-   "3:6",
+   "3:60",
    "3:61",
-   "3:62",
    "3:63",
    "3:64",
    "3:65",
-   "3:67",
-   "3:68",
-   "3:69",
-   "3:7",
-   "3:70",
+   "3:66",
    "3:72",
    "3:73",
-   "3:74",
-   "3:75",
-   "3:76",
    "3:77",
-   "3:79",
    "3:80",
+   "3:81",
    "3:83",
-   "3:84",
-   "3:86",
-   "3:88",
+   "3:85",
+   "3:89",
    "3:9",
-   "3:91",
-   "3:92",
    "3:93",
-   "3:94",
    "3:96",
+   "3:98",
    "4:0",
-   "4:101",
-   "4:110",
-   "4:187",
+   "4:104",
+   "4:143",
+   "4:178",
+   "4:23",
    "4:242",
-   "4:244",
    "4:248",
-   "4:262",
+   "4:251",
+   "4:252",
+   "4:253",
+   "4:268",
    "4:27",
-   "4:35",
-   "4:377",
-   "4:4",
-   "4:40",
-   "4:438",
-   "4:47",
-   "4:50",
-   "4:60",
-   "4:63",
-   "4:75",
-   "4:9",
-   "4:91",
+   "4:271",
+   "4:280",
+   "4:283",
+   "4:42",
+   "4:43",
+   "4:44",
+   "4:66",
+   "4:7",
+   "4:77",
+   "4:96",
+   "4:98",
    "5:0",
-   "5:17",
-   "5:172",
-   "5:240",
-   "5:244",
-   "5:245",
+   "5:143",
+   "5:242",
+   "5:247",
    "5:252",
-   "5:259",
-   "5:266",
-   "5:272",
-   "5:35",
-   "5:43",
-   "5:44",
-   "5:50",
-   "5:51",
-   "5:59",
-   "5:63",
-   "5:9",
-   "5:91",
+   "5:27",
+   "5:42",
+   "5:56",
+   "5:57",
    "6:0",
-   "6:241",
-   "6:245",
-   "6:35",
-   "6:64",
-   "6:9",
-   "7:35",
-   "7:9",
-   "8:0",
-   "8:35",
-   "9:35"
+   "6:244",
+   "6:42",
+   "7:0",
+   "7:40",
+   "7:48",
+   "8:40",
+   "9:29"
   ],
   "pages": [
    5,
@@ -1528,7 +1564,7 @@
   ],
   "budget": 64,
   "tokens": 62,
-  "text": "- Zoth Murtneas: person; born_in Sainbrais; works_at Zaisbirt Motors\n- Sainbrais: city\n- Zaisbirt Motors: company; located_in Zourran; makes Gairt Pro\n- Zouthdoth: city\n- S4.4: \"12 cities; key: Thothpund, Manpoul, Bealbrim\"\n- Gairt Pro: product\n",
+  "text": "- Zoth Murtneas: person; born_in Sainbrais; works_at Zaisbirt Motors\n- Sainbrais: city\n- Zaisbirt Motors: company; located_in Zourran; makes Gairt Pro\n- S4.7: \"12 cities; key: Thothpund, Volbairt, Vuxtheas\"\n- Zouthdoth: city\n- Gairt Pro: product\n",
   "shown": [
    [
     0,
@@ -1543,12 +1579,12 @@
     64
    ],
    [
-    0,
-    37
+    4,
+    7
    ],
    [
-    4,
-    4
+    0,
+    37
    ],
    [
     0,
@@ -1556,31 +1592,28 @@
    ]
   ],
   "expanded": [
-   "10:5",
-   "11:0",
-   "1:257",
+   "10:0",
    "1:398",
-   "2:257",
-   "2:387",
-   "3:287",
+   "2:310",
+   "3:252",
+   "3:63",
    "3:64",
-   "4:101",
-   "4:262",
-   "4:63",
+   "3:9",
+   "4:0",
+   "4:252",
+   "4:42",
+   "4:43",
    "5:0",
-   "5:17",
-   "5:244",
-   "5:63",
+   "5:247",
+   "5:252",
+   "5:42",
    "6:0",
-   "6:245",
-   "6:35",
-   "6:64",
-   "6:9",
-   "7:35",
-   "7:9",
-   "8:0",
-   "8:35",
-   "9:35"
+   "6:244",
+   "6:42",
+   "7:0",
+   "7:40",
+   "8:40",
+   "9:29"
   ],
   "pages": [
    6
@@ -1591,8 +1624,8 @@
    398
   ],
   "budget": 256,
-  "tokens": 254,
-  "text": "- Zoth Murtneas: person; born_in Sainbrais; works_at Zaisbirt Motors\n- Sainbrais: city\n- Zaisbirt Motors: company; located_in Zourran; makes Gairt Pro\n- Zourran: city\n- Shertse: city\n- Zouthdoth: city\n- Gairt Pro: product\n- Six Brethsios: person; born_in Sainbrais; ceo_of Zaisbirt Motors; founded Zaisbirt Motors; works_at Zaisbirt Motors\n- Nel Broxder: person; born_in Sainbrais; works_at Zaisbirt Motors\n- Ban Siortsaith: person; born_in Sainbrais; works_at Zaisbirt Motors\n- Dair Murshean: person; born_in Shertse; works_at Zaisbirt Motors\n- Peanbreand Media: company; located_in Shertse; supplies Zaisbirt Motors, Kuxme Bank; makes Feth Go\n- Kuxme Bank: company; located_in Sainbrais; supplies Reazais Systems; makes Koum Go\n- Jondos Foods: company; located_in Sainbrais; supplies Poumthound Media; makes Nairt Go\n- Duthzert Media: company; located_in Sainbrais; supplies Reazais Systems; makes Hea Pro\n- Shandhund Media: company; located_in Sainbrais; supplies Zaltax Logistics; makes Shail Air\n- Torix: city\n",
+  "tokens": 256,
+  "text": "- Zoth Murtneas: person; born_in Sainbrais; works_at Zaisbirt Motors\n- Sainbrais: city\n- Zaisbirt Motors: company; located_in Zourran; makes Gairt Pro\n- Zourran: city\n- Shertse: city\n- Zouthdoth: city\n- Gairt Pro: product\n- Six Brethsios: person; born_in Sainbrais; ceo_of Zaisbirt Motors; founded Zaisbirt Motors; works_at Zaisbirt Motors\n- Nel Broxder: person; born_in Sainbrais; works_at Zaisbirt Motors\n- Ban Siortsaith: person; born_in Sainbrais; works_at Zaisbirt Motors\n- Dair Murshean: person; born_in Shertse; works_at Zaisbirt Motors\n- Peanbreand Media: company; located_in Shertse; supplies Zaisbirt Motors, Kuxme Bank; makes Feth Go\n- Jondos Foods: company; located_in Sainbrais; supplies Poumthound Media; makes Nairt Go\n- Kuxme Bank: company; located_in Sainbrais; supplies Reazais Systems; makes Koum Go\n- Hix Breantel: person; born_in Zouthdoth; works_at Zaisbirt Motors\n- Gil Shondheth: person; born_in Shertse; works_at Zaisbirt Motors\n- Moul Vomnul: person; born_in Sainbrais; works_at Vioxshour Motors\n",
   "shown": [
    [
     0,
@@ -1644,175 +1677,11 @@
    ],
    [
     0,
-    125
-   ],
-   [
-    0,
     42
    ],
    [
     0,
-    101
-   ],
-   [
-    0,
-    139
-   ],
-   [
-    0,
-    35
-   ]
-  ],
-  "expanded": [
-   "10:5",
-   "11:0",
-   "1:252",
-   "1:257",
-   "1:266",
-   "1:305",
-   "1:322",
-   "1:356",
-   "1:359",
-   "1:362",
-   "1:376",
-   "1:398",
-   "1:54",
-   "1:70",
-   "2:252",
-   "2:257",
-   "2:283",
-   "2:287",
-   "2:304",
-   "2:332",
-   "2:358",
-   "2:359",
-   "2:375",
-   "2:387",
-   "3:101",
-   "3:119",
-   "3:123",
-   "3:126",
-   "3:131",
-   "3:242",
-   "3:252",
-   "3:283",
-   "3:287",
-   "3:35",
-   "3:355",
-   "3:42",
-   "3:64",
-   "3:7",
-   "3:70",
-   "3:72",
-   "3:88",
-   "4:101",
-   "4:242",
-   "4:244",
-   "4:262",
-   "4:27",
-   "4:35",
-   "4:377",
-   "4:4",
-   "4:40",
-   "4:60",
-   "4:63",
-   "4:9",
-   "5:0",
-   "5:17",
-   "5:244",
-   "5:252",
-   "5:266",
-   "5:35",
-   "5:51",
-   "5:63",
-   "5:9",
-   "6:0",
-   "6:241",
-   "6:245",
-   "6:35",
-   "6:64",
-   "6:9",
-   "7:35",
-   "7:9",
-   "8:0",
-   "8:35",
-   "9:35"
-  ],
-  "pages": [
-   6
-  ]
- },
- {
-  "query": [
-   398
-  ],
-  "budget": 1024,
-  "tokens": 1024,
-  "text": "- Zoth Murtneas: person; born_in Sainbrais; works_at Zaisbirt Motors\n- Sainbrais: city\n- Zaisbirt Motors: company; located_in Zourran; makes Gairt Pro\n- Zourran: city\n- Shertse: city\n- Zouthdoth: city\n- Gairt Pro: product\n- Six Brethsios: person; born_in Sainbrais; ceo_of Zaisbirt Motors; founded Zaisbirt Motors; works_at Zaisbirt Motors\n- Nel Broxder: person; born_in Sainbrais; works_at Zaisbirt Motors\n- Ban Siortsaith: person; born_in Sainbrais; works_at Zaisbirt Motors\n- Peanbreand Media: company; located_in Shertse; supplies Zaisbirt Motors, Kuxme Bank; makes Feth Go\n- Dair Murshean: person; born_in Shertse; works_at Zaisbirt Motors\n- Kuxme Bank: company; located_in Sainbrais; supplies Reazais Systems; makes Koum Go\n- Jondos Foods: company; located_in Sainbrais; supplies Poumthound Media; makes Nairt Go\n- Duthzert Media: company; located_in Sainbrais; supplies Reazais Systems; makes Hea Pro\n- Shandhund Media: company; located_in Sainbrais; supplies Zaltax Logistics; makes Shail Air\n- Hix Breantel: person; born_in Zouthdoth; works_at Zaisbirt Motors\n- Gil Shondheth: person; born_in Shertse; works_at Zaisbirt Motors\n- Kaix Foumbrirt: person; born_in Zouthdoth; works_at Zaisbirt Motors; mentored Dair Murshean\n- Torix: city\n- Dend Fundtond: person; born_in Sainbrais; ceo_of Duthzert Media; works_at Duthzert Media\n- Jus Bourrom: person; born_in Sainbrais; founded Kuxme Bank; works_at Kuxme Bank\n- Moul Vomnul: person; born_in Sainbrais; works_at Vioxshour Motors\n- Gioth Peandmiol: person; born_in Sainbrais; ceo_of Peanbreand Media; works_at Peanbreand Media\n- Tond Hemburt: person; born_in Sainbrais; founded Jondos Foods; works_at Jondos Foods\n- Theth Cailfol: person; born_in Sainbrais; ceo_of Shandhund Media; founded Shandhund Media; works_at Shandhund Media\n- Jentior Systems: company; located_in Zourran; supplies Peanbreand Media, Shandhund Media; makes Brioth One\n- Pon Gelbeam: person; born_in Sainbrais; founded Jentior Systems; works_at Jentior Systems\n- Bouth Thoxdion: person; born_in Sainbrais; founded Zionlourt Bank; works_at Zionlourt Bank\n- Shind Cathker: person; born_in Sainbrais; works_at Virkiol Bank; mentored Leax Bouthkis\n- Zionlourt Bank: company; located_in Shertse; supplies Hartsund Logistics; makes Rais Lite\n- Vioxshour Motors: company; located_in Zourran; supplies Jondos Foods, Peanbreand Media; makes Nean Go\n- Shail Air: product\n- Reazais Systems: company; located_in Zourran; supplies Jondos Foods, Peanbreand Media; makes Sin One\n- Jio Festun: person; born_in Sainbrais; ceo_of Carne Works; works_at Carne Works; mentored Cus Houmzul\n- Hea Pro: product\n- Jelhax: city\n- Koum Go: product\n- Feth Go: product\n- Carne Works: company; located_in Torix; supplies Zouthces Media; makes Pal One\n- Nairt Go: product\n- Vath Zartkair: person; born_in Zouthdoth; works_at Duthzert Media\n- Jand Delhum: person; born_in Zouthdoth; works_at Duthzert Media; mentored Vath Zartkair, Dend Fundtond\n- Zaltax Logistics: company; located_in Zourran; supplies Zionlourt Bank; makes Heas Go\n- Vim Shairzeax: person; born_in Zouthdoth; founded Peanbreand Media; works_at Peanbreand Media; mentored Gioth Peandmiol, Dus Tirtsert\n- Louth Keambrond: person; born_in Shertse; ceo_of Kuxme Bank; works_at Kuxme Bank; mentored Cor Rardeal\n- Gul Temciox: person; born_in Zouthdoth; founded Duthzert Media; works_at Duthzert Media\n- Kax Rartiom: person; born_in Zourran; works_at Zionlourt Bank; mentored Bouth Thoxdion\n- Brioth One: product\n- Mailsux: city\n- Zea Lirshol: person; born_in Zouthdoth; ceo_of Jondos Foods; works_at Jondos Foods\n- Kos Miosnam: person; born_in Shertse; works_at Peanbreand Media\n- Shioljaith: city\n- Brouth Bionceam: person; born_in Zourran; works_at Jentior Systems\n- Tiom Temtai: person; born_in Shertse; works_at Jondos Foods\n- Virkiol Bank: company; located_in Jelhax; supplies Breathcen Works; makes Mix Lite\n- Sin One: product\n- Brethtior: city\n- Thothpund: city\n- Moun Thairtshen: person; born_in Zouthdoth; works_at Kuxme Bank; mentored Louth Keambrond\n- Hetas: city\n- Cor Rardeal: person; born_in Brethtior; works_at Kuxme Bank\n",
-  "shown": [
-   [
-    0,
-    398
-   ],
-   [
-    0,
-    17
-   ],
-   [
-    0,
-    64
-   ],
-   [
-    0,
-    27
-   ],
-   [
-    0,
-    7
-   ],
-   [
-    0,
-    37
-   ],
-   [
-    0,
-    164
-   ],
-   [
-    0,
-    517
-   ],
-   [
-    0,
-    457
-   ],
-   [
-    0,
-    418
-   ],
-   [
-    0,
-    126
-   ],
-   [
-    0,
-    376
-   ],
-   [
-    0,
     125
-   ],
-   [
-    0,
-    42
-   ],
-   [
-    0,
-    101
-   ],
-   [
-    0,
-    139
    ],
    [
     0,
@@ -1824,15 +1693,172 @@
    ],
    [
     0,
+    513
+   ]
+  ],
+  "expanded": [
+   "10:0",
+   "1:252",
+   "1:257",
+   "1:266",
+   "1:305",
+   "1:322",
+   "1:351",
+   "1:359",
+   "1:376",
+   "1:398",
+   "1:407",
+   "1:54",
+   "1:70",
+   "2:119",
+   "2:243",
+   "2:252",
+   "2:257",
+   "2:283",
+   "2:287",
+   "2:290",
+   "2:304",
+   "2:310",
+   "2:355",
+   "2:356",
+   "2:359",
+   "2:43",
+   "2:438",
+   "2:78",
+   "3:101",
+   "3:108",
+   "3:123",
+   "3:126",
+   "3:131",
+   "3:240",
+   "3:252",
+   "3:266",
+   "3:272",
+   "3:279",
+   "3:287",
+   "3:29",
+   "3:295",
+   "3:42",
+   "3:43",
+   "3:63",
+   "3:64",
+   "3:9",
+   "4:0",
+   "4:242",
+   "4:248",
+   "4:252",
+   "4:27",
+   "4:280",
+   "4:283",
+   "4:42",
+   "4:43",
+   "4:7",
+   "5:0",
+   "5:143",
+   "5:242",
+   "5:247",
+   "5:252",
+   "5:27",
+   "5:42",
+   "6:0",
+   "6:244",
+   "6:42",
+   "7:0",
+   "7:40",
+   "8:40",
+   "9:29"
+  ],
+  "pages": [
+   6
+  ]
+ },
+ {
+  "query": [
+   398
+  ],
+  "budget": 1024,
+  "tokens": 1022,
+  "text": "- Zoth Murtneas: person; born_in Sainbrais; works_at Zaisbirt Motors\n- Sainbrais: city\n- Zaisbirt Motors: company; located_in Zourran; makes Gairt Pro\n- Zourran: city\n- Shertse: city\n- Zouthdoth: city\n- Gairt Pro: product\n- Six Brethsios: person; born_in Sainbrais; ceo_of Zaisbirt Motors; founded Zaisbirt Motors; works_at Zaisbirt Motors\n- Nel Broxder: person; born_in Sainbrais; works_at Zaisbirt Motors\n- Ban Siortsaith: person; born_in Sainbrais; works_at Zaisbirt Motors\n- Dair Murshean: person; born_in Shertse; works_at Zaisbirt Motors\n- Peanbreand Media: company; located_in Shertse; supplies Zaisbirt Motors, Kuxme Bank; makes Feth Go\n- Kuxme Bank: company; located_in Sainbrais; supplies Reazais Systems; makes Koum Go\n- Jondos Foods: company; located_in Sainbrais; supplies Poumthound Media; makes Nairt Go\n- Hix Breantel: person; born_in Zouthdoth; works_at Zaisbirt Motors\n- Shandhund Media: company; located_in Sainbrais; supplies Zaltax Logistics; makes Shail Air\n- Gil Shondheth: person; born_in Shertse; works_at Zaisbirt Motors\n- Kaix Foumbrirt: person; born_in Zouthdoth; works_at Zaisbirt Motors; mentored Dair Murshean\n- Duthzert Media: company; located_in Sainbrais; supplies Reazais Systems; makes Hea Pro\n- Torix: city\n- Jus Bourrom: person; born_in Sainbrais; founded Kuxme Bank; works_at Kuxme Bank\n- Moul Vomnul: person; born_in Sainbrais; works_at Vioxshour Motors\n- Gioth Peandmiol: person; born_in Sainbrais; ceo_of Peanbreand Media; works_at Peanbreand Media\n- Newcomer 11-4: person; born_in Sainbrais; works_at Pelboum Health\n- Dend Fundtond: person; born_in Sainbrais; works_at Dandnain Media; ceo_of Duthzert Media\n- Theth Cailfol: person; born_in Sainbrais; ceo_of Shandhund Media; founded Shandhund Media; works_at Shandhund Media\n- Jentior Systems: company; located_in Zourran; supplies Peanbreand Media, Shandhund Media; makes Brioth One\n- Tond Hemburt: person; born_in Sainbrais; founded Jondos Foods; works_at Jondos Foods\n- Pon Gelbeam: person; born_in Sainbrais; founded Jentior Systems; works_at Jentior Systems\n- Bouth Thoxdion: person; born_in Sainbrais; founded Zionlourt Bank; works_at Zionlourt Bank\n- Zionlourt Bank: company; located_in Shertse; supplies Hartsund Logistics; makes Rais Lite\n- Shind Cathker: person; born_in Sainbrais; works_at Virkiol Bank; mentored Leax Bouthkis\n- Vioxshour Motors: company; located_in Zourran; supplies Jondos Foods, Peanbreand Media; makes Nean Go\n- Shail Air: product\n- Reazais Systems: company; located_in Zourran; supplies Jondos Foods, Peanbreand Media; makes Sin One\n- Jio Festun: person; born_in Sainbrais; ceo_of Carne Works; works_at Carne Works; mentored Cus Houmzul\n- Jelhax: city\n- Hea Pro: product\n- Feth Go: product\n- Koum Go: product\n- Thothpund: city\n- Carne Works: company; located_in Torix; supplies Zouthces Media; makes Pal One\n- Zaltax Logistics: company; located_in Zourran; supplies Zionlourt Bank; makes Heas Go\n- Vath Zartkair: person; born_in Zouthdoth; works_at Duthzert Media\n- Jand Delhum: person; born_in Zouthdoth; works_at Duthzert Media; mentored Vath Zartkair, Dend Fundtond\n- Volbairt: city\n- Vim Shairzeax: person; born_in Zouthdoth; founded Peanbreand Media; works_at Peanbreand Media; mentored Gioth Peandmiol, Dus Tirtsert\n- Nairt Go: product\n- Mailsux: city\n- Kax Rartiom: person; born_in Zourran; works_at Zionlourt Bank; mentored Bouth Thoxdion\n- Gul Temciox: person; born_in Zouthdoth; founded Duthzert Media; works_at Duthzert Media\n- Louth Keambrond: person; born_in Shertse; ceo_of Kuxme Bank; works_at Kuxme Bank; mentored Cor Rardeal\n- Brioth One: product\n- Pelboum Health: company; located_in Brothmer; supplies Poundbeas Foods; makes Veas Air\n- Dandnain Media: company; located_in Thothpund; makes Bax Core\n- Kos Miosnam: person; born_in Shertse; works_at Peanbreand Media\n- Brouth Bionceam: person; born_in Zourran; works_at Jentior Systems\n- Shioljaith: city\n- Virkiol Bank: company; located_in Jelhax; supplies Breathcen Works; makes Mix Lite\n- Zea Lirshol: person; born_in Zouthdoth; ceo_of Jondos Foods; works_at Jondos Foods\n- Sin One: product\n",
+  "shown": [
+   [
+    0,
+    398
+   ],
+   [
+    0,
+    17
+   ],
+   [
+    0,
+    64
+   ],
+   [
+    0,
+    27
+   ],
+   [
+    0,
+    7
+   ],
+   [
+    0,
+    37
+   ],
+   [
+    0,
+    164
+   ],
+   [
+    0,
+    517
+   ],
+   [
+    0,
+    457
+   ],
+   [
+    0,
+    418
+   ],
+   [
+    0,
+    376
+   ],
+   [
+    0,
+    126
+   ],
+   [
+    0,
+    125
+   ],
+   [
+    0,
+    42
+   ],
+   [
+    0,
+    422
+   ],
+   [
+    0,
+    139
+   ],
+   [
+    0,
+    387
+   ],
+   [
+    0,
     305
    ],
    [
     0,
-    35
+    101
    ],
    [
     0,
-    526
+    35
    ],
    [
     0,
@@ -1848,7 +1874,11 @@
    ],
    [
     0,
-    356
+    604
+   ],
+   [
+    0,
+    526
    ],
    [
     0,
@@ -1860,6 +1890,10 @@
    ],
    [
     0,
+    356
+   ],
+   [
+    0,
     412
    ],
    [
@@ -1868,11 +1902,11 @@
    ],
    [
     0,
-    358
+    119
    ],
    [
     0,
-    119
+    358
    ],
    [
     0,
@@ -1892,15 +1926,11 @@
    ],
    [
     0,
-    201
-   ],
-   [
-    0,
     33
    ],
    [
     0,
-    225
+    201
    ],
    [
     0,
@@ -1908,11 +1938,19 @@
    ],
    [
     0,
+    225
+   ],
+   [
+    0,
+    36
+   ],
+   [
+    0,
     102
    ],
    [
     0,
-    142
+    70
    ],
    [
     0,
@@ -1924,7 +1962,7 @@
    ],
    [
     0,
-    70
+    12
    ],
    [
     0,
@@ -1932,19 +1970,7 @@
    ],
    [
     0,
-    353
-   ],
-   [
-    0,
-    528
-   ],
-   [
-    0,
-    375
-   ],
-   [
-    0,
-    208
+    142
    ],
    [
     0,
@@ -1952,7 +1978,27 @@
    ],
    [
     0,
-    241
+    375
+   ],
+   [
+    0,
+    528
+   ],
+   [
+    0,
+    353
+   ],
+   [
+    0,
+    208
+   ],
+   [
+    0,
+    106
+   ],
+   [
+    0,
+    89
    ],
    [
     0,
@@ -1960,15 +2006,11 @@
    ],
    [
     0,
-    25
-   ],
-   [
-    0,
     474
    ],
    [
     0,
-    287
+    25
    ],
    [
     0,
@@ -1976,34 +2018,17 @@
    ],
    [
     0,
+    241
+   ],
+   [
+    0,
     231
-   ],
-   [
-    0,
-    11
-   ],
-   [
-    0,
-    36
-   ],
-   [
-    0,
-    308
-   ],
-   [
-    0,
-    23
-   ],
-   [
-    0,
-    561
    ]
   ],
   "expanded": [
-   "10:5",
-   "11:0",
+   "10:0",
+   "1:110",
    "1:242",
-   "1:245",
    "1:246",
    "1:247",
    "1:248",
@@ -2013,13 +2038,13 @@
    "1:262",
    "1:266",
    "1:270",
+   "1:271",
    "1:273",
    "1:274",
    "1:276",
    "1:277",
    "1:280",
    "1:282",
-   "1:284",
    "1:285",
    "1:290",
    "1:292",
@@ -2027,244 +2052,242 @@
    "1:298",
    "1:299",
    "1:305",
+   "1:310",
    "1:311",
    "1:312",
    "1:316",
    "1:318",
+   "1:319",
    "1:322",
    "1:329",
    "1:332",
    "1:338",
    "1:344",
    "1:346",
+   "1:351",
    "1:352",
-   "1:356",
    "1:359",
-   "1:362",
    "1:363",
    "1:366",
    "1:369",
    "1:370",
-   "1:371",
    "1:372",
    "1:373",
    "1:376",
+   "1:381",
+   "1:386",
    "1:398",
    "1:399",
    "1:404",
-   "1:437",
+   "1:407",
+   "1:423",
+   "1:438",
+   "1:44",
    "1:443",
-   "1:448",
    "1:458",
    "1:481",
    "1:485",
    "1:495",
    "1:509",
+   "1:51",
+   "1:512",
    "1:514",
    "1:515",
+   "1:518",
    "1:523",
    "1:54",
    "1:542",
+   "1:543",
    "1:55",
-   "1:577",
+   "1:59",
+   "1:62",
+   "1:63",
+   "1:69",
    "1:70",
+   "1:76",
    "1:82",
-   "1:89",
    "1:95",
-   "1:98",
    "2:10",
-   "2:124",
+   "2:11",
+   "2:119",
    "2:13",
+   "2:144",
    "2:154",
    "2:155",
+   "2:163",
    "2:170",
    "2:182",
    "2:195",
    "2:240",
    "2:242",
+   "2:243",
    "2:252",
    "2:256",
    "2:257",
    "2:258",
+   "2:259",
    "2:262",
    "2:265",
    "2:267",
    "2:269",
+   "2:270",
    "2:272",
-   "2:273",
    "2:276",
+   "2:279",
    "2:280",
-   "2:282",
    "2:283",
    "2:284",
+   "2:286",
    "2:287",
    "2:289",
+   "2:290",
    "2:295",
    "2:296",
    "2:304",
    "2:309",
    "2:310",
-   "2:312",
+   "2:317",
    "2:321",
-   "2:323",
-   "2:332",
    "2:334",
-   "2:344",
-   "2:358",
+   "2:355",
+   "2:356",
    "2:359",
-   "2:366",
-   "2:375",
-   "2:387",
-   "2:395",
+   "2:390",
    "2:405",
    "2:419",
    "2:425",
-   "2:428",
-   "2:443",
+   "2:43",
+   "2:435",
+   "2:438",
+   "2:444",
    "2:46",
    "2:466",
-   "2:478",
-   "2:512",
    "2:55",
-   "2:72",
+   "2:557",
+   "2:63",
+   "2:78",
    "2:9",
    "2:95",
-   "2:98",
    "3:0",
    "3:101",
    "3:103",
+   "3:105",
    "3:107",
+   "3:108",
    "3:109",
    "3:110",
    "3:111",
+   "3:112",
    "3:114",
    "3:115",
-   "3:116",
-   "3:118",
-   "3:119",
-   "3:12",
+   "3:117",
+   "3:121",
    "3:123",
+   "3:124",
    "3:126",
+   "3:13",
    "3:131",
    "3:132",
+   "3:135",
+   "3:136",
    "3:137",
+   "3:138",
+   "3:143",
    "3:155",
-   "3:172",
+   "3:163",
+   "3:178",
    "3:195",
-   "3:242",
-   "3:244",
+   "3:219",
+   "3:240",
    "3:248",
    "3:252",
+   "3:255",
    "3:256",
+   "3:259",
    "3:262",
-   "3:276",
+   "3:266",
+   "3:269",
+   "3:272",
+   "3:278",
+   "3:279",
    "3:280",
-   "3:283",
-   "3:284",
-   "3:285",
    "3:287",
-   "3:288",
-   "3:289",
-   "3:298",
-   "3:310",
-   "3:341",
-   "3:35",
-   "3:355",
+   "3:29",
+   "3:295",
    "3:4",
    "3:40",
    "3:41",
    "3:42",
    "3:43",
+   "3:439",
    "3:44",
    "3:45",
-   "3:47",
    "3:48",
    "3:49",
    "3:50",
-   "3:51",
-   "3:510",
-   "3:52",
+   "3:53",
+   "3:531",
    "3:56",
    "3:57",
    "3:58",
-   "3:59",
-   "3:6",
    "3:60",
    "3:61",
-   "3:62",
    "3:63",
    "3:64",
-   "3:67",
-   "3:68",
-   "3:69",
-   "3:7",
-   "3:70",
+   "3:65",
+   "3:66",
    "3:72",
    "3:73",
-   "3:74",
-   "3:75",
-   "3:76",
    "3:77",
    "3:80",
+   "3:81",
    "3:83",
-   "3:86",
-   "3:88",
+   "3:85",
+   "3:89",
    "3:9",
-   "3:91",
    "3:93",
-   "3:94",
    "3:96",
+   "3:98",
    "4:0",
-   "4:101",
-   "4:110",
-   "4:187",
+   "4:104",
+   "4:143",
+   "4:178",
+   "4:23",
    "4:242",
-   "4:244",
    "4:248",
-   "4:262",
+   "4:251",
+   "4:252",
+   "4:253",
+   "4:268",
    "4:27",
-   "4:35",
-   "4:377",
-   "4:4",
-   "4:40",
-   "4:47",
-   "4:5",
-   "4:50",
-   "4:60",
-   "4:63",
-   "4:75",
-   "4:9",
-   "4:91",
+   "4:271",
+   "4:280",
+   "4:283",
+   "4:42",
+   "4:43",
+   "4:44",
+   "4:66",
+   "4:7",
+   "4:77",
+   "4:96",
+   "4:98",
    "5:0",
-   "5:17",
-   "5:172",
-   "5:240",
-   "5:244",
-   "5:245",
+   "5:143",
+   "5:242",
+   "5:247",
    "5:252",
-   "5:259",
-   "5:266",
-   "5:272",
-   "5:35",
-   "5:43",
-   "5:44",
-   "5:50",
-   "5:51",
-   "5:59",
-   "5:63",
-   "5:9",
-   "5:91",
+   "5:27",
+   "5:42",
+   "5:56",
+   "5:57",
    "6:0",
-   "6:241",
-   "6:245",
-   "6:35",
-   "6:64",
-   "6:9",
-   "7:35",
-   "7:9",
-   "8:0",
-   "8:35",
-   "9:35"
+   "6:244",
+   "6:42",
+   "7:0",
+   "7:40",
+   "7:48",
+   "8:40",
+   "9:29"
   ],
   "pages": [
    6
@@ -2276,7 +2299,7 @@
   ],
   "budget": 64,
   "tokens": 64,
-  "text": "- Lair Pindfi: person; born_in Volbairt; ceo_of Theamzind Systems; works_at Theamzind Systems\n- Volbairt: city\n- Theamzind Systems: company; located_in Brandlio; supplies Meathbrar Motors; makes Then Pro\n- Jalshend: city\n- Brandlio: city\n- Momhom: city\n",
+  "text": "- Lair Pindfi: person; born_in Volbairt; ceo_of Theamzind Systems; works_at Theamzind Systems\n- Volbairt: city\n- Theamzind Systems: company; located_in Brandlio; supplies Meathbrar Motors; makes Then Pro\n- Jalshend: city\n- Momhom: city\n- Sertmiort: city\n",
   "shown": [
    [
     0,
@@ -2296,39 +2319,38 @@
    ],
    [
     0,
-    32
+    19
    ],
    [
     0,
-    19
+    39
    ]
   ],
   "expanded": [
-   "10:5",
-   "11:0",
+   "10:0",
    "1:346",
+   "1:44",
    "2:280",
    "2:321",
-   "3:12",
+   "3:240",
    "3:280",
-   "3:9",
-   "3:92",
-   "4:0",
-   "4:244",
-   "4:47",
-   "4:9",
+   "3:44",
+   "4:242",
+   "4:280",
+   "4:43",
+   "4:44",
+   "4:7",
    "5:0",
-   "5:244",
-   "5:63",
-   "5:9",
+   "5:242",
+   "5:252",
+   "5:42",
    "6:0",
-   "6:35",
-   "6:9",
-   "7:35",
-   "7:9",
-   "8:0",
-   "8:35",
-   "9:35"
+   "6:244",
+   "6:42",
+   "7:0",
+   "7:40",
+   "8:40",
+   "9:29"
   ],
   "pages": [
    8
@@ -2416,79 +2438,78 @@
    ]
   ],
   "expanded": [
-   "10:5",
-   "11:0",
+   "10:0",
    "1:273",
    "1:280",
-   "1:310",
+   "1:295",
    "1:338",
    "1:344",
    "1:346",
    "1:373",
    "1:381",
-   "1:448",
+   "1:438",
+   "1:44",
    "2:10",
-   "2:121",
-   "2:273",
+   "2:119",
+   "2:144",
+   "2:240",
+   "2:270",
    "2:280",
    "2:295",
    "2:310",
    "2:321",
-   "2:344",
-   "2:428",
-   "2:9",
-   "3:106",
+   "2:438",
+   "3:114",
    "3:115",
-   "3:116",
-   "3:12",
+   "3:121",
+   "3:13",
    "3:132",
+   "3:240",
    "3:255",
-   "3:262",
+   "3:259",
    "3:280",
-   "3:285",
-   "3:288",
-   "3:310",
-   "3:47",
+   "3:287",
+   "3:29",
+   "3:295",
+   "3:42",
+   "3:43",
+   "3:439",
+   "3:44",
    "3:50",
-   "3:52",
    "3:53",
-   "3:74",
+   "3:531",
+   "3:63",
+   "3:80",
    "3:83",
    "3:9",
-   "3:92",
    "3:93",
    "4:0",
    "4:242",
-   "4:244",
-   "4:262",
-   "4:35",
-   "4:4",
-   "4:438",
-   "4:47",
-   "4:50",
-   "4:63",
-   "4:75",
-   "4:9",
+   "4:252",
+   "4:268",
+   "4:280",
+   "4:283",
+   "4:42",
+   "4:43",
+   "4:44",
+   "4:7",
+   "4:77",
+   "4:96",
    "5:0",
-   "5:244",
-   "5:259",
-   "5:35",
-   "5:43",
-   "5:44",
-   "5:50",
-   "5:59",
-   "5:63",
-   "5:9",
+   "5:143",
+   "5:242",
+   "5:247",
+   "5:252",
+   "5:42",
+   "5:56",
    "6:0",
-   "6:245",
-   "6:35",
-   "6:64",
-   "6:9",
-   "7:35",
-   "7:9",
-   "8:0",
-   "8:35",
-   "9:35"
+   "6:244",
+   "6:42",
+   "7:0",
+   "7:40",
+   "7:48",
+   "8:40",
+   "9:29"
   ],
   "pages": [
    8
@@ -2499,8 +2520,8 @@
    537
   ],
   "budget": 1024,
-  "tokens": 1022,
-  "text": "- Lair Pindfi: person; born_in Volbairt; ceo_of Theamzind Systems; works_at Theamzind Systems\n- Volbairt: city\n- Theamzind Systems: company; located_in Brandlio; supplies Meathbrar Motors; makes Then Pro\n- Jalshend: city\n- Brandlio: city\n- Jeth Thiothfe: person; born_in Jalshend; works_at Theamzind Systems; mentored Lair Pindfi\n- Then Pro: product\n- Vend Rendpeart: person; born_in Volbairt; founded Theamzind Systems; works_at Theamzind Systems; mentored Jeth Thiothfe\n- Sourtler Health: company; located_in Brandlio; makes Gaim Max\n- Meskol Labs: company; located_in Volbairt; makes Thiox Core\n- Brortbroth: city\n- Meathbrar Motors: company; located_in Sertmiort; supplies Pelboum Health, Thionziort Logistics; makes Pos Lite\n- Sertmiort: city\n- Momhom: city\n- Nemnais Foods: company; located_in Volbairt; makes Fior Pro\n- Pidous Bank: company; located_in Volbairt; makes Veath Go\n- Hirt Cefoum: person; born_in Volbairt; works_at Sourtler Health\n- Ceas Kaixbus: person; born_in Volbairt; works_at Sourtler Health\n- Brind Furtgoum: person; born_in Volbairt; works_at Sourtler Health\n- Giox Nunnund: person; born_in Volbairt; ceo_of Sourtler Health; works_at Sourtler Health\n- Vond Miortshix: person; born_in Volbairt; works_at Roupith Motors\n- Berthun Media: company; located_in Brandlio; supplies Shiomceax Logistics; makes Vand Lite\n- Pos Lite: product\n- Ges Bralshor: person; born_in Volbairt; ceo_of Berthun Media; works_at Berthun Media\n- Neand Giolrior: person; born_in Volbairt; ceo_of Sionbon Health; works_at Sionbon Health\n- Gir Ziorkouth: person; born_in Volbairt; ceo_of Meskol Labs; works_at Meskol Labs; mentored Pom Jeatear, Zon Brainshai\n- Veath Go: product\n- Pom Jeatear: person; born_in Brandlio; works_at Meskol Labs\n- Jourkais Media: company; located_in Brortbroth; supplies Meskol Labs; makes Thos Pro\n- Zon Brainshai: person; born_in Brandlio; works_at Meskol Labs\n- Sionbon Health: company; located_in Brortbroth; acquired Danzoun Bank; makes Cun One\n- Gaim Max: product\n- Vir Lurtur: person; born_in Jalshend; works_at Sourtler Health\n- Thuth Livur: person; born_in Brandlio; founded Sourtler Health; works_at Sourtler Health; mentored Giox Nunnund, Vir Lurtur\n- Sur Zealdus: person; born_in Jalshend; works_at Sourtler Health; mentored Hirt Cefoum\n- Shiomceax Logistics: company; located_in Brortbroth; makes Jean X\n- Fior Pro: product\n- Shikirt: city\n- Fas Kusrea: person; born_in Brandlio; works_at Berthun Media\n- Veam Siortthous: person; born_in Momhom; ceo_of Meathbrar Motors; founded Meathbrar Motors; works_at Meathbrar Motors\n- Shourtsom: city\n- Kand Thiontur: person; born_in Brortbroth; ceo_of Pidous Bank; founded Pidous Bank; works_at Pidous Bank\n- Mim Sesgar: person; born_in Brandlio; works_at Meskol Labs\n- Roupith Motors: company; located_in Momhom; supplies Ziondgiond Energy; makes Kam Max\n- Thiox Core: product\n- Bis Kaithcor: person; born_in Sertmiort; works_at Meathbrar Motors\n- Jior Loundjis: person; born_in Brandlio; works_at Sionbon Health; mentored Neand Giolrior\n- Near Diomshath: person; born_in Jalshend; works_at Sourtler Health\n- Von Shoththioth: person; born_in Jalshend; founded Nemnais Foods; works_at Nemnais Foods\n- Caim Piogios: person; born_in Jalshend; works_at Meskol Labs\n- Pelboum Health: company; located_in Brothmer; supplies Poundbeas Foods; makes Veas Air\n- Brath Saindgol: person; born_in Jalshend; works_at Meskol Labs\n- Fain Zondbriol: person; born_in Jalshend; works_at Meskol Labs\n- Bir Brouthax: person; born_in Jalshend; works_at Jourkais Media\n- Niom Dulsair: person; born_in Brandlio; works_at Berthun Media; mentored Fas Kusrea, Zoum Jourtmul\n- Niotun: city\n- Danzoun Bank: company; located_in Brortbroth; makes Dour Air\n- Zeas Nission: person; born_in Jalshend; works_at Meskol Labs; mentored Lis Vonseal\n- Veart Brearkous: person; born_in Brandlio; works_at Jourkais Media\n- Jouth Cahox: person; born_in Momhom; works_at Meathbrar Motors; mentored Bis Kaithcor\n- Mailsux: city\n- Lis Vonseal: person; born_in Brortbroth; works_at Meskol Labs\n- Vand Lite: product\n- Brothmer: city\n- Brethtior: city\n",
+  "tokens": 1024,
+  "text": "- Lair Pindfi: person; born_in Volbairt; ceo_of Theamzind Systems; works_at Theamzind Systems\n- Volbairt: city\n- Theamzind Systems: company; located_in Brandlio; supplies Meathbrar Motors; makes Then Pro\n- Jalshend: city\n- Brandlio: city\n- Jeth Thiothfe: person; born_in Jalshend; works_at Theamzind Systems; mentored Lair Pindfi\n- Then Pro: product\n- Vend Rendpeart: person; born_in Volbairt; founded Theamzind Systems; works_at Theamzind Systems; mentored Jeth Thiothfe\n- Sourtler Health: company; located_in Brandlio; makes Gaim Max\n- Meskol Labs: company; located_in Volbairt; makes Thiox Core\n- Meathbrar Motors: company; located_in Sertmiort; supplies Pelboum Health, Thionziort Logistics; makes Pos Lite\n- Brortbroth: city\n- Sertmiort: city\n- Momhom: city\n- Nemnais Foods: company; located_in Volbairt; makes Fior Pro\n- Pidous Bank: company; located_in Volbairt; makes Veath Go\n- Hirt Cefoum: person; born_in Volbairt; works_at Sourtler Health\n- Ceas Kaixbus: person; born_in Volbairt; works_at Sourtler Health\n- Brind Furtgoum: person; born_in Volbairt; works_at Sourtler Health\n- Giox Nunnund: person; born_in Volbairt; ceo_of Sourtler Health; works_at Sourtler Health\n- Shikirt: city\n- Newcomer 12-1: person; born_in Volbairt; works_at Kuxme Bank\n- Vond Miortshix: person; born_in Volbairt; works_at Roupith Motors\n- Berthun Media: company; located_in Brandlio; supplies Shiomceax Logistics; makes Vand Lite\n- Ges Bralshor: person; born_in Volbairt; ceo_of Berthun Media; works_at Berthun Media\n- Pos Lite: product\n- Neand Giolrior: person; born_in Volbairt; works_at Jondos Foods; ceo_of Sionbon Health\n- Gir Ziorkouth: person; born_in Volbairt; ceo_of Meskol Labs; works_at Meskol Labs; mentored Pom Jeatear, Zon Brainshai\n- Veath Go: product\n- Pom Jeatear: person; born_in Brandlio; works_at Meskol Labs\n- Jourkais Media: company; located_in Brortbroth; supplies Meskol Labs; makes Thos Pro\n- Zon Brainshai: person; born_in Brandlio; works_at Meskol Labs\n- Gaim Max: product\n- Vir Lurtur: person; born_in Jalshend; works_at Sourtler Health\n- Shiomceax Logistics: company; located_in Brortbroth; makes Jean X\n- Sur Zealdus: person; born_in Jalshend; works_at Sourtler Health; mentored Hirt Cefoum\n- Thuth Livur: person; born_in Brandlio; founded Sourtler Health; works_at Sourtler Health; mentored Giox Nunnund, Vir Lurtur\n- Fior Pro: product\n- Fas Kusrea: person; born_in Brandlio; works_at Berthun Media\n- Veam Siortthous: person; born_in Momhom; ceo_of Meathbrar Motors; founded Meathbrar Motors; works_at Meathbrar Motors\n- Sainbrais: city\n- Mim Sesgar: person; born_in Brandlio; works_at Meskol Labs\n- Kand Thiontur: person; born_in Brortbroth; ceo_of Pidous Bank; founded Pidous Bank; works_at Pidous Bank\n- Shourtsom: city\n- Thiox Core: product\n- Sionbon Health: company; located_in Brortbroth; acquired Danzoun Bank; makes Cun One\n- Bis Kaithcor: person; born_in Sertmiort; works_at Meathbrar Motors\n- Jior Loundjis: person; born_in Brandlio; works_at Sionbon Health; mentored Neand Giolrior\n- Kuxme Bank: company; located_in Sainbrais; supplies Reazais Systems; makes Koum Go\n- Von Shoththioth: person; born_in Jalshend; founded Nemnais Foods; works_at Nemnais Foods\n- Brethtior: city\n- Caim Piogios: person; born_in Jalshend; works_at Meskol Labs\n- Near Diomshath: person; born_in Jalshend; works_at Sourtler Health\n- Brath Saindgol: person; born_in Jalshend; works_at Meskol Labs\n- Fain Zondbriol: person; born_in Jalshend; works_at Meskol Labs\n- Roupith Motors: company; located_in Momhom; supplies Ziondgiond Energy; makes Kam Max\n- Bir Brouthax: person; born_in Jalshend; works_at Jourkais Media\n- Curtkor: city\n- Niotun: city\n- Niom Dulsair: person; born_in Brandlio; works_at Berthun Media; mentored Fas Kusrea, Zoum Jourtmul\n- Pelboum Health: company; located_in Brothmer; supplies Poundbeas Foods; makes Veas Air\n- Zeas Nission: person; born_in Jalshend; works_at Meskol Labs; mentored Lis Vonseal\n- Veart Brearkous: person; born_in Brandlio; works_at Jourkais Media\n- Danzoun Bank: company; located_in Brortbroth; makes Dour Air\n- Shioljaith: city\n- Brothmer: city\n",
   "shown": [
    [
     0,
@@ -2544,11 +2565,11 @@
    ],
    [
     0,
-    22
+    47
    ],
    [
     0,
-    47
+    22
    ],
    [
     0,
@@ -2584,6 +2605,14 @@
    ],
    [
     0,
+    1
+   ],
+   [
+    0,
+    606
+   ],
+   [
+    0,
     438
    ],
    [
@@ -2592,11 +2621,11 @@
    ],
    [
     0,
-    147
+    430
    ],
    [
     0,
-    430
+    147
    ],
    [
     0,
@@ -2624,10 +2653,6 @@
    ],
    [
     0,
-    83
-   ],
-   [
-    0,
     174
    ],
    [
@@ -2636,7 +2661,7 @@
    ],
    [
     0,
-    260
+    52
    ],
    [
     0,
@@ -2644,15 +2669,11 @@
    ],
    [
     0,
-    52
+    260
    ],
    [
     0,
     153
-   ],
-   [
-    0,
-    1
    ],
    [
     0,
@@ -2664,11 +2685,7 @@
    ],
    [
     0,
-    9
-   ],
-   [
-    0,
-    531
+    17
    ],
    [
     0,
@@ -2676,11 +2693,19 @@
    ],
    [
     0,
-    115
+    531
+   ],
+   [
+    0,
+    9
    ],
    [
     0,
     193
+   ],
+   [
+    0,
+    83
    ],
    [
     0,
@@ -2692,7 +2717,7 @@
    ],
    [
     0,
-    394
+    125
    ],
    [
     0,
@@ -2700,11 +2725,15 @@
    ],
    [
     0,
+    11
+   ],
+   [
+    0,
     344
    ],
    [
     0,
-    106
+    394
    ],
    [
     0,
@@ -2716,11 +2745,15 @@
    ],
    [
     0,
+    115
+   ],
+   [
+    0,
     432
    ],
    [
     0,
-    255
+    3
    ],
    [
     0,
@@ -2728,7 +2761,11 @@
    ],
    [
     0,
-    80
+    255
+   ],
+   [
+    0,
+    106
    ],
    [
     0,
@@ -2740,54 +2777,46 @@
    ],
    [
     0,
-    326
+    80
    ],
    [
     0,
-    20
-   ],
-   [
-    0,
-    436
-   ],
-   [
-    0,
-    232
+    25
    ],
    [
     0,
     29
-   ],
-   [
-    0,
-    11
    ]
   ],
   "expanded": [
-   "10:5",
-   "11:0",
+   "10:0",
+   "1:110",
+   "1:242",
    "1:243",
    "1:245",
    "1:246",
    "1:247",
    "1:248",
    "1:249",
+   "1:252",
    "1:253",
    "1:257",
    "1:262",
    "1:266",
    "1:270",
+   "1:271",
    "1:273",
    "1:274",
    "1:276",
    "1:277",
    "1:280",
    "1:282",
-   "1:284",
    "1:285",
+   "1:290",
    "1:292",
    "1:295",
    "1:298",
+   "1:299",
    "1:305",
    "1:310",
    "1:311",
@@ -2796,239 +2825,234 @@
    "1:318",
    "1:319",
    "1:322",
+   "1:329",
+   "1:332",
    "1:338",
    "1:344",
    "1:346",
+   "1:351",
    "1:352",
-   "1:356",
    "1:359",
-   "1:361",
-   "1:362",
    "1:363",
    "1:366",
+   "1:369",
    "1:370",
    "1:372",
    "1:373",
    "1:376",
    "1:381",
    "1:386",
-   "1:388",
    "1:395",
    "1:398",
+   "1:399",
    "1:406",
+   "1:407",
+   "1:423",
    "1:424",
    "1:433",
-   "1:437",
+   "1:438",
+   "1:44",
+   "1:442",
    "1:443",
-   "1:448",
    "1:458",
    "1:481",
    "1:485",
    "1:495",
+   "1:51",
+   "1:512",
    "1:515",
+   "1:518",
    "1:523",
    "1:54",
    "1:542",
    "1:543",
    "1:55",
-   "1:577",
+   "1:59",
+   "1:62",
+   "1:63",
+   "1:69",
    "1:70",
+   "1:76",
    "1:82",
    "1:95",
    "2:10",
-   "2:121",
-   "2:124",
+   "2:11",
+   "2:119",
    "2:13",
+   "2:144",
    "2:154",
+   "2:155",
+   "2:159",
+   "2:162",
+   "2:163",
+   "2:169",
+   "2:170",
+   "2:210",
    "2:240",
    "2:242",
+   "2:243",
    "2:244",
    "2:252",
    "2:257",
    "2:258",
+   "2:259",
    "2:262",
    "2:265",
    "2:267",
-   "2:273",
+   "2:269",
+   "2:270",
    "2:276",
+   "2:279",
    "2:280",
-   "2:282",
    "2:283",
    "2:284",
+   "2:286",
    "2:287",
    "2:289",
+   "2:290",
    "2:295",
    "2:296",
    "2:304",
    "2:309",
    "2:310",
-   "2:312",
+   "2:317",
    "2:321",
-   "2:323",
-   "2:332",
    "2:334",
-   "2:344",
-   "2:358",
+   "2:355",
+   "2:356",
    "2:359",
-   "2:366",
-   "2:375",
-   "2:387",
-   "2:395",
+   "2:390",
    "2:405",
    "2:419",
    "2:425",
-   "2:428",
+   "2:43",
    "2:435",
-   "2:443",
-   "2:478",
-   "2:512",
+   "2:438",
+   "2:444",
    "2:55",
-   "2:72",
+   "2:557",
+   "2:559",
+   "2:63",
+   "2:78",
+   "2:84",
    "2:9",
    "2:95",
-   "2:98",
    "3:0",
    "3:100",
    "3:101",
    "3:103",
-   "3:106",
    "3:107",
+   "3:108",
    "3:109",
    "3:110",
    "3:111",
    "3:114",
    "3:115",
-   "3:116",
    "3:117",
-   "3:118",
-   "3:119",
-   "3:12",
+   "3:121",
    "3:123",
+   "3:124",
    "3:126",
    "3:128",
-   "3:129",
+   "3:13",
    "3:131",
    "3:132",
+   "3:135",
+   "3:136",
    "3:137",
+   "3:138",
+   "3:143",
    "3:155",
-   "3:242",
-   "3:244",
+   "3:163",
+   "3:184",
+   "3:219",
+   "3:240",
    "3:248",
    "3:252",
    "3:255",
    "3:256",
    "3:259",
    "3:262",
-   "3:276",
+   "3:266",
+   "3:269",
+   "3:272",
+   "3:278",
+   "3:279",
    "3:280",
-   "3:283",
-   "3:284",
-   "3:285",
    "3:287",
-   "3:288",
-   "3:289",
-   "3:298",
-   "3:310",
-   "3:341",
-   "3:35",
-   "3:355",
+   "3:29",
+   "3:295",
    "3:4",
    "3:40",
+   "3:41",
    "3:42",
    "3:43",
+   "3:439",
    "3:44",
    "3:45",
-   "3:47",
    "3:49",
    "3:50",
-   "3:51",
-   "3:510",
-   "3:52",
    "3:53",
+   "3:531",
    "3:56",
+   "3:57",
    "3:58",
-   "3:59",
-   "3:6",
    "3:60",
    "3:61",
-   "3:62",
    "3:63",
    "3:64",
    "3:65",
-   "3:67",
-   "3:68",
-   "3:69",
-   "3:7",
-   "3:70",
    "3:72",
    "3:73",
-   "3:74",
-   "3:75",
-   "3:76",
    "3:77",
-   "3:79",
    "3:80",
+   "3:81",
    "3:83",
-   "3:84",
-   "3:88",
+   "3:85",
+   "3:89",
    "3:9",
-   "3:91",
-   "3:92",
    "3:93",
-   "3:94",
    "3:96",
    "4:0",
-   "4:101",
-   "4:110",
-   "4:187",
+   "4:104",
+   "4:143",
+   "4:178",
+   "4:23",
    "4:242",
-   "4:244",
    "4:248",
-   "4:262",
+   "4:251",
+   "4:252",
+   "4:253",
+   "4:268",
    "4:27",
-   "4:35",
-   "4:377",
-   "4:4",
-   "4:40",
-   "4:438",
-   "4:47",
-   "4:5",
-   "4:50",
-   "4:60",
-   "4:63",
-   "4:75",
-   "4:9",
-   "4:91",
+   "4:271",
+   "4:280",
+   "4:283",
+   "4:42",
+   "4:43",
+   "4:44",
+   "4:66",
+   "4:7",
+   "4:77",
+   "4:96",
+   "4:98",
    "5:0",
-   "5:17",
-   "5:172",
-   "5:240",
-   "5:244",
-   "5:245",
+   "5:143",
+   "5:242",
+   "5:247",
    "5:252",
-   "5:259",
-   "5:266",
-   "5:272",
-   "5:35",
-   "5:43",
-   "5:44",
-   "5:50",
-   "5:51",
-   "5:59",
-   "5:63",
-   "5:9",
-   "5:91",
+   "5:27",
+   "5:42",
+   "5:56",
+   "5:57",
    "6:0",
-   "6:241",
-   "6:245",
-   "6:35",
-   "6:64",
-   "6:9",
-   "7:35",
-   "7:9",
-   "8:0",
-   "8:35",
-   "9:35"
+   "6:244",
+   "6:42",
+   "7:0",
+   "7:40",
+   "7:48",
+   "8:40",
+   "9:29"
   ],
   "pages": [
    8

@@ -119,3 +119,19 @@ test.describe("reduced motion", () => {
     await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
   });
 });
+
+test("the version slider re-runs the cut as of an earlier version", async ({ page }) => {
+  await ready(page);
+  const version = page.getByTestId("version");
+  await expect(version).toBeVisible();
+  const max = Number(await version.getAttribute("max"));
+  expect(max).toBeGreaterThanOrEqual(2);
+  const name = await page.locator("#entity-names option").nth(300).getAttribute("value");
+  await page.getByTestId("query").fill(`Where does ${name} work?`);
+  await page.getByTestId("query").press("Enter");
+  const status = page.getByTestId("figure-status");
+  await expect(status).toContainText(`version ${max} `);
+  await version.fill("1");
+  await expect(status).toContainText("version 1 (seed world)");
+  expect((await page.getByTestId("yaml").inputValue()).startsWith(`- ${name}:`)).toBe(true);
+});

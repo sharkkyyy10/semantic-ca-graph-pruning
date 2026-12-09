@@ -169,7 +169,10 @@ def test_export_demo_writes_levels_archive_and_golden(tmp_path: Path) -> None:
     doc = export(out, entities=150, golden_out=golden)
     assert (tmp_path / "data" / "hierarchy.kgt").exists()
     saved = json.loads(out.read_text())
-    assert saved["levels"][0]["k"] == 150 and len(saved["names"]) == 150
+    # the level view shows the newest of three versions: 150 entities, then 5 newcomers per later version
+    assert [v["entities"] for v in saved["versions"]] == [150, 155, 160]
+    assert saved["levels"][0]["k"] == 160 and len(saved["names"]) == 160
+    assert [t.version for t in Archive.open(tmp_path / "data" / "hierarchy.kgt").trailers] == [1, 2, 3]
     for li, lv in enumerate(saved["levels"]):
         assert len(lv["x"]) == len(lv["y"]) == len(lv["r"]) == len(lv["lines"]) == lv["k"]
         assert all(0.0 <= v <= 1.0 for v in lv["x"] + lv["y"])

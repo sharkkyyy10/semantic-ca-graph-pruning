@@ -290,3 +290,6 @@ footer {
     padding: var(--s3) var(--s2);
   }
 }
+.controls[hidden] {
+  display: none;
+}

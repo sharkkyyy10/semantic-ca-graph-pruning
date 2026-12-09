@@ -21,7 +21,8 @@ const PAD = 24;
 
 export interface FigureOptions {
   demo: Demo;
-  source: () => TileSource;
+  source: (version: number) => Promise<TileSource>;
+  version: HTMLInputElement | null;
   canvas: HTMLCanvasElement;
   slider: HTMLInputElement;
   budgetOut: HTMLOutputElement;
@@ -51,6 +52,9 @@ export class Figure {
       else this.showLevel();
     });
     o.canvas.addEventListener("click", (ev) => this.onClick(ev));
+    o.version?.addEventListener("input", () => {
+      if (this.mode === "query") void this.runQuery();
+    });
     o.query.addEventListener("keydown", (ev) => {
       if (ev.key === "Enter") {
         ev.preventDefault();
@@ -173,7 +177,8 @@ export class Figure {
     }
     this.mode = "query";
     const b = this.budget();
-    const ctx = (await mixedCut(this.o.source(), q, [b])).get(b);
+    const version = Number(this.o.version?.value ?? 0);
+    const ctx = (await mixedCut(await this.o.source(version), q, [b])).get(b);
     if (!ctx) return;
     const shown = new Set(ctx.shown.map((t) => `${t.l}:${t.c}`));
     this.items = ctx.frontier.map((t) => this.tileItem(t, shown.has(`${t.l}:${t.c}`)));
@@ -183,14 +188,23 @@ export class Figure {
     this.render(
       ctx.text,
       b,
-      `mixed cut · ${ctx.shown.length} lines of ${ctx.frontier.length} elements · ${ctx.fetched.length} tiles`,
+      `${this.versionLabel()}mixed cut · ${ctx.shown.length} lines of ${ctx.frontier.length} elements · ${ctx.fetched.length} tiles`,
       ctx.frontier.length,
     );
   }
 
   private tileItem(t: Tile, shown: boolean): Item {
-    const idx = this.index[t.l]?.get(String(t.c)) ?? 0;
-    return item(this.o.demo, t.l, idx, shown);
+    const idx = this.index[t.l]?.get(String(t.c));
+    if (idx !== undefined) return item(this.o.demo, t.l, idx, shown);
+    // an element of an older version that the newest layout does not have: draw it at its first entity
+    const leaf = item(this.o.demo, 0, this.index[0]?.get(String(t.c)) ?? 0, shown);
+    return { ...leaf, level: t.l, r: leaf.r * Math.sqrt(t.n), size: t.n };
+  }
+
+  private versionLabel(): string {
+    const v = Number(this.o.version?.value ?? 0);
+    const info = this.o.demo.versions?.find((x) => x.version === v);
+    return info ? `version ${v} (${info.label}) · ` : "";
   }
 
   findEntities(text: string): number[] {
