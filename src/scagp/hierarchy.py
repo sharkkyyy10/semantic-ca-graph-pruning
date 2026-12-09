@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import pickle
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -23,6 +23,7 @@ from scagp.wl import DEFAULT_DIM, DEFAULT_H, signatures
 
 DEFAULT_SIGMAS: tuple[float, ...] = (0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.0)
 DEFAULT_FANOUT = 8
+DEFAULT_MIN_REDUCTION = 0.1
 EdgeKey = tuple[int, int, str]
 
 
@@ -148,6 +149,35 @@ def leaf_level(kg: KG) -> Level:
     )
 
 
+def make_level(
+    kg: KG, prev: Level, groups: np.ndarray, *, index: int, sigma: float | None, sweeps: int
+) -> Level:
+    """The level obtained by merging the nodes of ``prev`` according to ``groups`` (compacted labels)."""
+    k = int(groups.max()) + 1
+    assign = groups[prev.assign]
+    children: list[list[int]] = [[] for _ in range(k)]
+    for child, g in enumerate(groups.tolist()):
+        children[g].append(child)
+    cluster_ids = np.array([int(prev.cluster_ids[c[0]]) for c in children], dtype=np.int64)
+    if np.any(np.diff(cluster_ids) <= 0):
+        raise AssertionError("cluster ids must be strictly increasing")
+    edges, internal = _aggregate(kg, assign, k)
+    return Level(
+        index=index,
+        sigma=sigma,
+        sweeps=sweeps,
+        cluster_ids=cluster_ids,
+        assign=assign,
+        children=children,
+        size=np.bincount(assign, minlength=k).astype(np.int64),
+        edges=edges,
+        internal=internal,
+    )
+
+
+PairSimilarity = Callable[[np.ndarray, np.ndarray, int], np.ndarray]
+
+
 def build_hierarchy(
     kg: KG,
     *,
@@ -159,12 +189,19 @@ def build_hierarchy(
     fanout: int = DEFAULT_FANOUT,
     min_nodes: int = 1,
     max_levels: int = 24,
+    min_reduction: float = DEFAULT_MIN_REDUCTION,
     leaf_signatures: np.ndarray | None = None,
+    pair_similarity: PairSimilarity | None = None,
 ) -> Hierarchy:
     """Build L0..Lk. A level is added only when the automaton strictly reduces the node count.
 
     ``sigma`` walks down the schedule; once it reaches the last value it stays there for as long as each
     pass still reduces the node count (the fan-out cap means one pass can only shrink a level so far).
+
+    A pass that removes less than ``min_reduction`` of the nodes is not kept as a level (sigma moves on), so
+    the hierarchy holds no near-duplicate levels that a zooming client would have to step through.
+
+    ``pair_similarity(v, u, level)`` replaces the signature cosine (used by the random-similarity ablation).
     """
     sig0 = signatures(kg, h, dim) if leaf_signatures is None else leaf_signatures
     levels = [leaf_level(kg)]
@@ -177,38 +214,20 @@ def build_hierarchy(
         prev = levels[-1]
         if prev.k <= min_nodes:
             break
-        nb = similar_neighbours(adj, cur_sig, sigma, radius)
+        nb = similar_neighbours(adj, cur_sig, sigma, radius, pair_similarity, len(levels))
         labels, sweeps = run_automaton(prev.k, nb, max_sweeps, fanout)
         groups = compact(labels)
         k = int(groups.max()) + 1 if groups.size else 0
-        if k >= prev.k:
+        if k >= prev.k or (k > 1 and k > (1.0 - min_reduction) * prev.k):
             step += 1
             continue
         if step < len(schedule) - 1:
             step += 1
-        assign = groups[prev.assign]
-        children: list[list[int]] = [[] for _ in range(k)]
-        for child, g in enumerate(groups.tolist()):
-            children[g].append(child)
-        cluster_ids = np.array([int(prev.cluster_ids[c[0]]) for c in children], dtype=np.int64)
-        if np.any(np.diff(cluster_ids) <= 0):
-            raise AssertionError("cluster ids must be strictly increasing")
-        edges, internal = _aggregate(kg, assign, k)
+        level = make_level(kg, prev, groups, index=len(levels), sigma=float(sigma), sweeps=sweeps)
+        levels.append(level)
         summed = np.zeros((k, sig0.shape[1]), dtype=np.float64)
-        np.add.at(summed, assign, sig0)
-        levels.append(
-            Level(
-                index=len(levels),
-                sigma=float(sigma),
-                sweeps=sweeps,
-                cluster_ids=cluster_ids,
-                assign=assign,
-                children=children,
-                size=np.bincount(assign, minlength=k).astype(np.int64),
-                edges=edges,
-                internal=internal,
-            )
-        )
+        np.add.at(summed, level.assign, sig0)
+        edges = level.edges
         cur_sig = _normalise(summed)
         adj = _quotient_adjacency(edges, k)
     return Hierarchy(kg=kg, levels=levels, h=h, dim=dim, radius=radius, sigmas=tuple(sigmas))

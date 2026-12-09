@@ -18,6 +18,7 @@ so the automaton reaches a fixed point; we stop after ``max_sweeps`` sweeps or a
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 import numpy as np
@@ -58,15 +59,25 @@ def ball_pairs(adj: sp.csr_matrix, radius: int) -> tuple[np.ndarray, np.ndarray]
     return row[order], col[order]
 
 
-def similar_neighbours(adj: sp.csr_matrix, sig: np.ndarray, sigma: float, radius: int = 2) -> Neighbourhood:
+def similar_neighbours(
+    adj: sp.csr_matrix,
+    sig: np.ndarray,
+    sigma: float,
+    radius: int = 2,
+    pair_similarity: Callable[[np.ndarray, np.ndarray, int], np.ndarray] | None = None,
+    level: int = 0,
+) -> Neighbourhood:
     """Pairs within ``radius`` hops whose cosine similarity is at least ``sigma``.
 
     ``sig`` rows must be unit length. Similarities are rounded to 9 decimals before the comparison, so a pair
     within 5e-10 below ``sigma`` counts as similar; the rounding makes the result platform independent.
+    ``pair_similarity(v, u, level)``, when given, replaces the cosine.
     """
     v, u = ball_pairs(adj, radius)
     w = np.empty(v.size, dtype=np.float64)
-    for start in range(0, v.size, PAIR_CHUNK):
+    if pair_similarity is not None:
+        w[:] = pair_similarity(v, u, level)
+    for start in range(0 if pair_similarity is None else v.size, v.size, PAIR_CHUNK):
         stop = start + PAIR_CHUNK
         w[start:stop] = np.einsum("ij,ij->i", sig[v[start:stop]], sig[u[start:stop]])
     # Round so tiny platform differences in the dot product cannot flip a threshold or a tie.

@@ -1,50 +1,76 @@
-"""Benchmark driver that writes a Meaning Budget Benchmark (MBB) file."""
+"""Benchmark driver: answer-support recall against the token budget, written as an MBB result file."""
 
 from __future__ import annotations
 
+import time
 from pathlib import Path
+from typing import Any
 
-import networkx as nx
+import numpy as np
 
 from scagp import mbb
-from scagp.rand import rng
-from scagp.tokens import tokens
+from scagp.datasets import make_world, sanity_graphs, world_summary
+from scagp.eval import METHOD_ORDER, OURS_MIXED, Evaluation, by_hops, evaluate
+from scagp.hierarchy import build_hierarchy
 
 BUDGETS = (64, 128, 256, 512, 1024, 2048)
 SEED = 1234
+CONFIGS: dict[str, dict[str, int]] = {
+    "quick": {"entities": 300, "questions": 60, "world_seed": 7},
+    "full": {"entities": 2000, "questions": 500, "world_seed": 7},
+}
 
 
-def _node_lines(graph: nx.Graph[int]) -> dict[int, str]:
-    return {n: f"- {n}: [{', '.join(str(m) for m in sorted(graph[n]))}]" for n in sorted(graph)}
-
-
-def _coverage(order: list[int], lines: dict[int, str], budget: int) -> float:
-    used, shown = 0, 0
-    for n in order:
-        cost = tokens(lines[n] + "\n")
-        if used + cost > budget:
-            break
-        used += cost
-        shown += 1
-    return shown / len(order)
-
-
-def run(quick: bool, out: Path, command: str) -> dict[str, object]:
-    """Scaffold benchmark: node coverage of two naive orderings of the karate club graph."""
-    graph = nx.karate_club_graph()
-    lines = _node_lines(graph)
-    by_degree = sorted(graph, key=lambda n: (-graph.degree[n], n))
-    shuffled = [int(x) for x in rng(SEED).permutation(sorted(graph))]
+def _runs(ev: Evaluation) -> list[dict[str, Any]]:
     runs = []
-    for name, order in (("baseline:degree_order", by_degree), ("baseline:random_order", shuffled)):
-        points = [mbb.bootstrap_point(b, [_coverage(order, lines, b)], SEED + b) for b in BUDGETS]
-        runs.append({"method": name, "points": points})
+    for method in METHOD_ORDER:
+        if method not in ev.results:
+            continue
+        res = ev.results[method]
+        points = [mbb.bootstrap_point(b, res.recall[b], SEED + i) for i, b in enumerate(ev.budgets)]
+        runs.append({"method": method, "points": points})
+    return runs
+
+
+def _details(ev: Evaluation) -> dict[str, Any]:
+    levels = {name: [lv.k for lv in h.levels] for name, h in ev.hierarchies.items()}
+    per_method = {}
+    for method, res in ev.results.items():
+        per_method[method] = {
+            "seconds": round(res.seconds, 2),
+            "mean_lines": {str(b): round(float(np.mean(res.lines[b])), 1) for b in ev.budgets},
+            "mean_tiles_fetched": {str(b): round(float(np.mean(res.tiles[b])), 1) for b in ev.budgets},
+        }
+    return {
+        "levels": levels,
+        "build_seconds": {k: round(v, 2) for k, v in ev.build_seconds.items()},
+        "methods": per_method,
+        "recall_by_hops_at_256": {m: by_hops(ev, m, 256) for m in ev.results if 256 in ev.budgets},
+        "skipped": ev.skipped,
+    }
+
+
+def run(quick: bool, out: Path, command: str) -> dict[str, Any]:
+    """Run the quick (CI) or full configuration and write the MBB file to ``out``."""
+    cfg = CONFIGS["quick" if quick else "full"]
+    t = time.perf_counter()
+    world = make_world(cfg["entities"], cfg["questions"], cfg["world_seed"])
+    ev = evaluate(world, BUDGETS, seed=SEED)
+    sanity = {name: [lv.k for lv in build_hierarchy(kg).levels] for name, kg in sanity_graphs().items()}
     doc = mbb.document(
-        task="karate_node_coverage",
-        quality_metric="node_coverage",
-        runs=runs,
+        task="synthetic_world_multihop_support",
+        quality_metric="answer_support_recall",
+        runs=_runs(ev),
         seed=SEED,
         command=command,
+        extra={
+            "config": {"mode": "quick" if quick else "full", **cfg, "budgets": list(BUDGETS)},
+            "world": world_summary(world),
+            "ours_method": OURS_MIXED,
+            "details": _details(ev),
+            "sanity_levels": sanity,
+            "runtime_seconds": round(time.perf_counter() - t, 1),
+        },
     )
     mbb.write(doc, out)
     return doc

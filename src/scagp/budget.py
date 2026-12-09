@@ -35,7 +35,7 @@ from scagp.summary import Summariser
 from scagp.tokens import tokens
 
 Element = tuple[int, int]
-TOKENS_PER_EXPANSION = 8
+TOKENS_PER_EXPANSION = 4
 PPR_RESTART = 0.25
 PPR_ITERATIONS = 30
 
@@ -218,10 +218,19 @@ class Cutter:
             step += 1
         return out
 
+    def flat(self, query: Sequence[int], budgets: Iterable[int]) -> dict[int, Context]:
+        """No hierarchy: PPR on the whole entity graph, then entity lines by mass per character."""
+        n = self.hier.kg.n
+        st = _State(frontier=[(0, i) for i in range(n)], owner=np.arange(n, dtype=np.int64))
+        mass = self.ppr(st, query)
+        first = [(0, q) for q in query]
+        st.fetched = list(st.frontier)
+        return {b: self._select(st, mass, b, first) for b in sorted(set(budgets))}
+
     def _select(self, st: _State, mass: np.ndarray, budget: int, first: list[Element]) -> Context:
         order = sorted(
             range(len(st.frontier)),
-            key=lambda i: (-float(mass[i]) / self.chars(st.frontier[i]), st.frontier[i]),
+            key=lambda i: (-round(float(mass[i]) / self.chars(st.frontier[i]), 14), st.frontier[i]),
         )
         firsts = list(dict.fromkeys(first))
         rest = [st.frontier[i] for i in order if st.frontier[i] not in set(firsts)]
