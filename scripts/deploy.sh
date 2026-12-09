@@ -122,7 +122,7 @@ else
       form+=(-F "$hash=<$WORK/b64/$hash.b64;type=$mime")
     done
     log "uploading bucket $i/$BUCKETS ($(( ${#form[@]} / 2 )) files)"
-    cf "$WORK/upload.json" "200|201" -H "Authorization: Bearer $UPLOAD_JWT" -X POST "${form[@]}" \
+    cf "$WORK/upload.json" "200|201|202" -H "Authorization: Bearer $UPLOAD_JWT" -X POST "${form[@]}" \
       "$ACC/workers/assets/upload?base64=true"
     node "$HELPER" check "$WORK/upload.json" "asset upload"
     if jwt="$(node "$HELPER" get "$WORK/upload.json" result.jwt)"; then COMPLETION_JWT="$jwt"; fi
@@ -158,8 +158,8 @@ for _ in $(seq 1 15); do
   sleep 3
 done
 [[ "$ok" == 1 ]] || die "home page did not come up at $URL"
-curl -fsS "$URL/healthz" | grep -qx "ok" || die "/healthz failed"
-curl -fsS -H "Sec-Fetch-Mode: navigate" -H "Accept: text/html" "$URL/__spa/route/check" | grep -q "<title>$DISPLAY_NAME" \
+curl -fsS "$URL/healthz" | grep -x "ok" >/dev/null || die "/healthz failed"
+curl -fsS -H "Sec-Fetch-Mode: navigate" -H "Accept: text/html" "$URL/__spa/route/check" | grep "<title>$DISPLAY_NAME" >/dev/null \
   || die "SPA route fallback failed"
 for p in $SMOKE_PATHS; do
   size="$(curl -fsS -o /dev/null -w '%{size_download}' "$URL$p")" || die "smoke path $p failed"
@@ -167,7 +167,7 @@ for p in $SMOKE_PATHS; do
   log "ok $p ($size bytes)"
 done
 if [[ -n "$D1_NAME" ]]; then
-  curl -fsS "$URL/api/health" | grep -q '"db":"ok"' || die "/api/health did not report db ok"
+  curl -fsS "$URL/api/health" | grep '"db":"ok"' >/dev/null || die "/api/health did not report db ok"
   log "ok /api/health (database reachable)"
 fi
 
